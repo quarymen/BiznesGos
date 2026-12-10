@@ -1,0 +1,915 @@
+{
+  "schemaVersion": "1.0",
+  "source": "parlament-ba/06-dostup.md",
+  "policy": {
+    "rolesAreConfigurable": true,
+    "roleCodesAreExamples": true,
+    "scopeMustMatchSameAssignmentAsRight": true,
+    "sodMode": "global-per-user",
+    "directStatusTransitionAllowed": false
+  },
+  "codes": [
+    "ACCESS_CLOSED_MODE",
+    "ADOPT",
+    "APPLY_ASSIGNMENT",
+    "APPLY_DELEGATION",
+    "APPLY_REVOCATION",
+    "APPROVE",
+    "APPROVE_CLOSED_ACCESS",
+    "APPROVE_FORM",
+    "APPROVE_FORM_STATUS_MODEL",
+    "APPROVE_INTEGRATION",
+    "APPROVE_PROCESS",
+    "APPROVE_ROUTE",
+    "ASSIGN_EXECUTOR",
+    "ASSIGN_HEAD",
+    "ASSIGN_PROCESS_PARTICIPANT",
+    "ASSIGN_PUBLISHER",
+    "ASSIGN_UNIT_ROLE",
+    "BACKUP",
+    "BLOCK_CONFLICT",
+    "BLOCK_USER",
+    "CHECK_INTEGRITY",
+    "CHECK_SIGNATURE",
+    "CHECK_SOD",
+    "CLASSIFY",
+    "CLOSE_ORG_UNIT",
+    "COMMENT",
+    "COMPLETE_TASK",
+    "CONFIGURE_INTEGRATION",
+    "CONFIGURE_PLATFORM",
+    "CONFIGURE_ROUTE",
+    "CONFIRM_DECISION",
+    "CREATE",
+    "CREATE_FORM_DRAFT",
+    "CREATE_OPINION",
+    "CREATE_ORG_UNIT",
+    "CREATE_USER",
+    "DEFINE_SCOPE",
+    "DELEGATE",
+    "DELETE_AFTER_EXPORT",
+    "EDIT",
+    "EDIT_FORM",
+    "EDIT_WORKING_COPY",
+    "EXPORT_AUDIT",
+    "LINK_HR_RECORD",
+    "MANAGE_AGENDA",
+    "MANAGE_AMENDMENT",
+    "MANAGE_MEETING",
+    "MANAGE_RIGHT_CATALOG",
+    "MANAGE_ROLE_TEMPLATE",
+    "MANAGE_SERVICE_ACCOUNT",
+    "MANAGE_SOD_RULE",
+    "MONITOR",
+    "PREVIEW_PUBLICATION",
+    "PUBLISH",
+    "PUBLISH_APPROVED_ROUTE",
+    "PUBLISH_FORM",
+    "PUT_TO_VOTE",
+    "READ",
+    "READ_AUDIT",
+    "READ_MEETING_MATERIAL",
+    "READ_PUBLIC",
+    "RECEIVE",
+    "RECORD_MINUTES",
+    "REGISTER",
+    "REGISTER_ATTENDANCE",
+    "REJECT",
+    "REJECT_FINAL",
+    "REQUEST_MATERIAL",
+    "REQUEST_SPEECH",
+    "RESTORE",
+    "RETIRE_APPROVED_FORM",
+    "RETIRE_FORM",
+    "RETURN_FOR_REVISION",
+    "REVIEW",
+    "REVIEW_ACCESS",
+    "REVIEW_REPORT",
+    "REVOKE",
+    "REVOKE_CLOSED_ACCESS",
+    "REVOKE_HEAD",
+    "REVOKE_PUBLISHER",
+    "ROUTE",
+    "RUN_EXPORT",
+    "SET_APPOINTING_AUTHORITY",
+    "SET_DUE_DATE",
+    "SET_TASK",
+    "SIGN",
+    "SUBMIT_AMENDMENT",
+    "SUBMIT_FOR_CONSIDERATION",
+    "SUBMIT_PROPOSAL",
+    "SUBMIT_REQUEST",
+    "SUSPEND_INTEGRATION",
+    "TEST_ROUTE",
+    "TRANSITION_STATUS",
+    "UPDATE_ORG_UNIT",
+    "UPDATE_PUBLICATION",
+    "UPDATE_USER",
+    "VERIFY_DELIVERY",
+    "VERSION_FORM",
+    "VIEW_AUDIT",
+    "VOTE",
+    "WITHDRAW_PUBLICATION",
+    "APPROVE_ACCESS_ASSIGNMENT",
+    "RECORD_PUBLIC_AUTHORITY",
+    "SUBMIT_BILL",
+    "RECORD_EXTERNAL_EVENT",
+    "START_VOTING_SESSION",
+    "IMPORT_VOTING_RESULT",
+    "MIGRATE_DOCUMENT_FORM",
+    "SUBMIT_FOR_APPROVAL",
+    "SUSPEND_ACCESS_ASSIGNMENT",
+    "RESUME_ACCESS_ASSIGNMENT"
+  ],
+  "newCodes": [
+    "APPROVE_ACCESS_ASSIGNMENT",
+    "RECORD_PUBLIC_AUTHORITY",
+    "SUBMIT_BILL",
+    "RECORD_EXTERNAL_EVENT",
+    "START_VOTING_SESSION",
+    "IMPORT_VOTING_RESULT",
+    "MIGRATE_DOCUMENT_FORM",
+    "SUBMIT_FOR_APPROVAL",
+    "SUSPEND_ACCESS_ASSIGNMENT",
+    "RESUME_ACCESS_ASSIGNMENT"
+  ],
+  "permissions": [
+    {
+      "code": "ACCESS_CLOSED_MODE",
+      "description": "Доступ к закрытым материалам в пределах персонального допуска, решения R05 и согласования ИБ.",
+      "candidates": "Допущенный пользователь*",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "ADOPT",
+      "description": "Принятие или утверждение только единоличного документа в пределах подтверждённой компетенции. Не создаёт решение палаты или комитета.",
+      "candidates": "R29",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPLY_ASSIGNMENT",
+      "description": "Применение утверждённого назначения без изменения состава прав и области.",
+      "candidates": "R09",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPLY_DELEGATION",
+      "description": "Применение согласованного временного делегирования с указанием делегатора и срока.",
+      "candidates": "R09",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPLY_REVOCATION",
+      "description": "Техническое исполнение утверждённого отзыва прав.",
+      "candidates": "R09",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPROVE",
+      "description": "Согласование документа на назначенном этапе; не заменяет окончательное принятие ADOPT.",
+      "candidates": "R20",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPROVE_CLOSED_ACCESS",
+      "description": "Принятие решения о допуске к закрытым материалам; собственный допуск не согласуется.",
+      "candidates": "R05",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPROVE_FORM",
+      "description": "Утверждение содержания формы, её полей и правил применения.",
+      "candidates": "R04",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPROVE_FORM_STATUS_MODEL",
+      "description": "Утверждение статусов формы, допустимых переходов и условий их выполнения.",
+      "candidates": "R04",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPROVE_INTEGRATION",
+      "description": "Утверждение цели интеграции, получателя, состава данных и срока обмена.",
+      "candidates": "R06",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPROVE_PROCESS",
+      "description": "Утверждение модели процесса, участников и нормативных правил.",
+      "candidates": "R03",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPROVE_ROUTE",
+      "description": "Утверждение маршрута и его версии до публикации в рабочей системе.",
+      "candidates": "R03",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "ASSIGN_EXECUTOR",
+      "description": "Назначение исполнителя поручения в пределах управляемой области.",
+      "candidates": "R02",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "ASSIGN_HEAD",
+      "description": "Учёт решения о полномочиях руководителя конкретной единицы по официальному основанию. Не заменяет согласование обычного рабочего доступа.",
+      "candidates": "R01, отдельный профиль учёта основания",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "ASSIGN_PROCESS_PARTICIPANT",
+      "description": "Определение участников процесса в пределах утверждённого маршрута; применение доступа проходит общий цикл назначения.",
+      "candidates": "R03",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "ASSIGN_PUBLISHER",
+      "description": "Определение публикатора для официального ресурса; применение доступа выполняется по утверждённому назначению.",
+      "candidates": "R07",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "ASSIGN_UNIT_ROLE",
+      "description": "Принятие решения о рабочей роли сотрудника внутри своей структурной единицы.",
+      "candidates": "R02",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "BACKUP",
+      "description": "Создание резервных копий с соблюдением правил хранения и разделения контуров.",
+      "candidates": "R30",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "BLOCK_CONFLICT",
+      "description": "Блокирование конфликтующего назначения или действия с регистрацией причины в аудите.",
+      "candidates": "R15",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "BLOCK_USER",
+      "description": "Блокирование учётной записи по подтверждённому основанию.",
+      "candidates": "R11",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CHECK_INTEGRITY",
+      "description": "Проверка целостности документа или пакета данных при хранении, передаче и восстановлении.",
+      "candidates": "R15",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CHECK_SIGNATURE",
+      "description": "Проверка электронной подписи и связи подписи с проверяемой версией документа.",
+      "candidates": "R15",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CHECK_SOD",
+      "description": "Проверка несовместимости совокупных полномочий, включая временные назначения и делегирования.",
+      "candidates": "R15",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CLASSIFY",
+      "description": "Присвоение документу классификационных признаков и категории доступа по утверждённым правилам.",
+      "candidates": "R18",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CLOSE_ORG_UNIT",
+      "description": "Закрытие структурной единицы на основании организационного решения.",
+      "candidates": "R10",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "COMMENT",
+      "description": "Добавление комментария в контексте доступного объекта без расширения его области доступа.",
+      "candidates": "R19",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "COMPLETE_TASK",
+      "description": "Фиксация исполнения поручения и представление результата; не заменяет его согласование или принятие.",
+      "candidates": "R19",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CONFIGURE_INTEGRATION",
+      "description": "Настройка подключения и обмена в пределах утверждённой интеграции.",
+      "candidates": "R14",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CONFIGURE_PLATFORM",
+      "description": "Настройка технических компонентов платформы без предоставления бизнес-полномочий.",
+      "candidates": "R30",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CONFIGURE_ROUTE",
+      "description": "Настройка этапов, условий, сроков и ветвей маршрута в рамках решения владельца процесса.",
+      "candidates": "R12",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CONFIRM_DECISION",
+      "description": "Учёт подтверждённого коллегиального решения по подлинному протоколу с привязкой к органу, вопросу, сессии и версии текста. Не позволяет выбрать или изменить исход.",
+      "candidates": "Оператор протоколирования / система",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CREATE",
+      "description": "Создание документа разрешённого вида в пределах назначенной области.",
+      "candidates": "R17",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CREATE_FORM_DRAFT",
+      "description": "Создание черновика формы в разрешённом каталоге; не даёт права единоличного утверждения.",
+      "candidates": "R17",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CREATE_OPINION",
+      "description": "Подготовка экспертного заключения по направленным материалам и их версии.",
+      "candidates": "R21",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CREATE_ORG_UNIT",
+      "description": "Создание структурной единицы в организационной модели по официальному основанию.",
+      "candidates": "R10",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "CREATE_USER",
+      "description": "Создание уникальной учётной записи пользователя с привязкой к подтверждённым кадровым данным.",
+      "candidates": "R11",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "DEFINE_SCOPE",
+      "description": "Определение области назначения в пределах полномочий субъекта назначения.",
+      "candidates": "R01",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "DELEGATE",
+      "description": "Принятие решения о временном делегировании разрешённых прав с обязательным сроком.",
+      "candidates": "R02",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "DELETE_AFTER_EXPORT",
+      "description": "Удаление согласованного состава данных только после подтверждённой выгрузки и проверки целостности по С05 и Б28.",
+      "candidates": "R14",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "EDIT",
+      "description": "Редактирование доступного документа до запрета изменения утверждённой версии.",
+      "candidates": "R17",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "EDIT_FORM",
+      "description": "Изменение полей, свойств и статусов черновика или новой версии формы; утверждённое содержание не изменяется без новой версии.",
+      "candidates": "R13",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "EDIT_WORKING_COPY",
+      "description": "Редактирование рабочей копии документа в рамках исполнения поручения.",
+      "candidates": "R19",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "EXPORT_AUDIT",
+      "description": "Выгрузка записей аудита только в разрешённой области контроля.",
+      "candidates": "R16",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "LINK_HR_RECORD",
+      "description": "Связывание пользователя с кадровой записью и основанием его полномочий.",
+      "candidates": "R11",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "MANAGE_AGENDA",
+      "description": "Формирование и ведение повестки конкретного заседания.",
+      "candidates": "R23",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "MANAGE_AMENDMENT",
+      "description": "Подготовка и ведение материалов поправок; не заменяет формальное внесение SUBMIT_AMENDMENT.",
+      "candidates": "R21",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "MANAGE_MEETING",
+      "description": "Создание и ведение карточки заседания, состава участников и организационных материалов.",
+      "candidates": "R23",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "MANAGE_RIGHT_CATALOG",
+      "description": "Ведение каталога атомарных прав с определением действий, объектов и областей.",
+      "candidates": "R08",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "MANAGE_ROLE_TEMPLATE",
+      "description": "Создание и изменение шаблонов ролей; расширение назначенных прав требует установленных проверок и согласований.",
+      "candidates": "R08",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "MANAGE_SERVICE_ACCOUNT",
+      "description": "Управление техническими учётными записями в пределах инфраструктурных полномочий.",
+      "candidates": "R30",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "MANAGE_SOD_RULE",
+      "description": "Ведение правил несовместимости; изменение запретов допускается только по утверждённому решению.",
+      "candidates": "R08",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "MONITOR",
+      "description": "Мониторинг состояния технических компонентов платформы и инцидентов.",
+      "candidates": "R30",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "PREVIEW_PUBLICATION",
+      "description": "Предварительный просмотр материала перед его размещением на официальном ресурсе.",
+      "candidates": "R25",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "PUBLISH",
+      "description": "Публикация утверждённого материала после проверки статуса, категории, разрешения и необходимости обезличивания.",
+      "candidates": "R25",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "PUBLISH_APPROVED_ROUTE",
+      "description": "Публикация версии маршрута, ранее утверждённой владельцем процесса R03.",
+      "candidates": "R12",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "PUBLISH_FORM",
+      "description": "Публикация формы после утверждения её содержания и статусной модели владельцем R04.",
+      "candidates": "R13",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "PUT_TO_VOTE",
+      "description": "Постановка конкретного вопроса на голосование при подтверждённом основании председательствования. Технический запуск сессии проверяется отдельно.",
+      "candidates": "R32",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "READ",
+      "description": "Просмотр документа или материала в пределах назначенной области и категории доступа.",
+      "candidates": "R19",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "READ_AUDIT",
+      "description": "Просмотр журналов действий и назначений в разрешённой области аудита.",
+      "candidates": "R16",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "READ_MEETING_MATERIAL",
+      "description": "Просмотр разрешённых материалов конкретного заседания; закрытые материалы требуют отдельного допуска.",
+      "candidates": "R26, R27",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "READ_PUBLIC",
+      "description": "Просмотр разрешённых открытых материалов публичного ресурса. Признак внешнего лица R31 не выдаёт это право и не является достаточным допуском.",
+      "candidates": "Произвольный профиль публичного чтения",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "RECEIVE",
+      "description": "Приём документа из разрешённого канала с предусмотренными проверками.",
+      "candidates": "R18",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "RECORD_MINUTES",
+      "description": "Подготовка и фиксация протокола и связанных материалов документирования заседания.",
+      "candidates": "R23",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REGISTER",
+      "description": "Официальная регистрация документа с присвоением номера и заполнением карточки.",
+      "candidates": "R18",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REGISTER_ATTENDANCE",
+      "description": "Регистрация присутствия участника заседания; сама по себе не предоставляет право голоса.",
+      "candidates": "R23",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REJECT",
+      "description": "Отклонение документа на этапе согласования; отличается от итогового решения REJECT_FINAL.",
+      "candidates": "R20",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REJECT_FINAL",
+      "description": "Окончательное отклонение только единоличного документа в подтверждённой компетенции. Не заменяет отклонение палатой или комитетом.",
+      "candidates": "R29",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REQUEST_MATERIAL",
+      "description": "Запрос дополнительных материалов при рассмотрении и согласовании документа.",
+      "candidates": "R20",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REQUEST_SPEECH",
+      "description": "Запрос выступления в рамках разрешённого участия в конкретном заседании.",
+      "candidates": "R26, R27",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "RESTORE",
+      "description": "Техническое восстановление из резервного или страхового экземпляра с проверкой целостности и аудитом.",
+      "candidates": "R30",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "RETIRE_APPROVED_FORM",
+      "description": "Техническое исполнение решения о выводе формы из эксплуатации после утверждения R04.",
+      "candidates": "R13",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "RETIRE_FORM",
+      "description": "Принятие решения о выводе формы из эксплуатации; техническое исполнение выполняется через RETIRE_APPROVED_FORM.",
+      "candidates": "R04",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "RETURN_FOR_REVISION",
+      "description": "Возврат документа на доработку с замечаниями и прослеживаемой задачей исправления.",
+      "candidates": "R20",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REVIEW",
+      "description": "Проведение экспертизы направленных материалов в установленной предметной области.",
+      "candidates": "R21",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REVIEW_ACCESS",
+      "description": "Проверка обоснованности, срока и использования назначенных прав без изменения проверяемых назначений.",
+      "candidates": "R16",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REVIEW_REPORT",
+      "description": "Рассмотрение отчёта об исполнении поручения или задачи руководителем.",
+      "candidates": "R02",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REVOKE",
+      "description": "Принятие решения об отзыве рабочих прав в пределах собственной области управления.",
+      "candidates": "R02",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REVOKE_CLOSED_ACCESS",
+      "description": "Принятие решения об отзыве допуска к закрытым материалам.",
+      "candidates": "R05",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REVOKE_HEAD",
+      "description": "Принятие решения о прекращении полномочий руководителя назначаемой единицы.",
+      "candidates": "R01",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "REVOKE_PUBLISHER",
+      "description": "Принятие решения об отзыве полномочий публикатора на конкретном ресурсе.",
+      "candidates": "R07",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "ROUTE",
+      "description": "Направление зарегистрированного документа по установленному маршруту; не даёт права менять сам маршрут.",
+      "candidates": "R18",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "RUN_EXPORT",
+      "description": "Запуск разрешённой выгрузки по утверждённому составу данных и расписанию.",
+      "candidates": "R14",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "SET_APPOINTING_AUTHORITY",
+      "description": "Указание субъекта назначения руководителя структурной единицы по официальному основанию.",
+      "candidates": "R10",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "SET_DUE_DATE",
+      "description": "Установление срока исполнения поручения или задачи в пределах управленческих полномочий.",
+      "candidates": "R02",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "SET_TASK",
+      "description": "Постановка поручения или задачи сотрудникам в пределах своей области ответственности.",
+      "candidates": "R02",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "SIGN",
+      "description": "Подписание точной неизменяемой версии после требуемых согласований и проверки качества подписанта. Само право не даёт единоличной компетенции.",
+      "candidates": "R22",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "SUBMIT_AMENDMENT",
+      "description": "Формальное внесение поправки участником парламентской деятельности при наличии подтверждённого полномочия.",
+      "candidates": "R28",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "SUBMIT_FOR_CONSIDERATION",
+      "description": "Направление документа или вопроса уполномоченному участнику по утверждённому маршруту. Формальное внесение законопроекта требует SUBMIT_BILL.",
+      "candidates": "Уполномоченный участник этапа",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "SUBMIT_PROPOSAL",
+      "description": "Внесение предложения в рамках подтверждённых полномочий участника парламентской деятельности.",
+      "candidates": "R28",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "SUBMIT_REQUEST",
+      "description": "Внесение запроса в рамках подтверждённых парламентских полномочий.",
+      "candidates": "R28",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "SUSPEND_INTEGRATION",
+      "description": "Принятие решения о приостановлении конкретной интеграции или обмена.",
+      "candidates": "R06",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "TEST_ROUTE",
+      "description": "Проверка настроенной версии маршрута до её публикации.",
+      "candidates": "R12",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "TRANSITION_STATUS",
+      "description": "Внутренний системный эффект допустимой бизнес-команды после проверки её права, исходного состояния, версии и основания. Не выдаётся как универсальное ручное право.",
+      "candidates": "Только система",
+      "new": false,
+      "internalOnly": true
+    },
+    {
+      "code": "UPDATE_ORG_UNIT",
+      "description": "Изменение сведений о структурной единице по официальным организационным документам.",
+      "candidates": "R10",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "UPDATE_PUBLICATION",
+      "description": "Обновление опубликованного материала с повторной проверкой разрешения, статуса и категории и с сохранением аудита.",
+      "candidates": "R25",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "UPDATE_USER",
+      "description": "Изменение сведений об учётной записи по проверенным кадровым данным.",
+      "candidates": "R11",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "VERIFY_DELIVERY",
+      "description": "Проверка подтверждения приёма, состава и целостности переданного пакета до последующих операций.",
+      "candidates": "R14",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "VERSION_FORM",
+      "description": "Создание и ведение новой версии формы с сохранением связи с предыдущей.",
+      "candidates": "R13",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "VIEW_AUDIT",
+      "description": "Просмотр руководителем журнала в пределах своей структурной единицы; не даёт глобального доступа к аудиту.",
+      "candidates": "R02",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "VOTE",
+      "description": "Техническая возможность подать личный голос. Бизнес-допуск дополнительно рассчитывается из подтверждённого мандата, членства в органе и открытой сессии. Включение кода в роль не создаёт мандат.",
+      "candidates": "R24",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "WITHDRAW_PUBLICATION",
+      "description": "Снятие материала с официального ресурса по разрешённому основанию с регистрацией действия в аудите.",
+      "candidates": "R25",
+      "new": false,
+      "internalOnly": false
+    },
+    {
+      "code": "APPROVE_ACCESS_ASSIGNMENT",
+      "description": "Согласование точного состава рабочего назначения, области, срока и основания в собственной компетенции. Самосогласование запрещено; применение выполняет другой уполномоченный оператор.",
+      "candidates": "R01",
+      "new": true,
+      "internalOnly": false
+    },
+    {
+      "code": "RECORD_PUBLIC_AUTHORITY",
+      "description": "Учёт подтверждённого публичного статуса, членства и срока по документальному источнику. Не создаёт государственное полномочие и не следует из CREATE_USER или UPDATE_USER.",
+      "candidates": "R11, только профиль учёта статусов",
+      "new": true,
+      "internalOnly": false
+    },
+    {
+      "code": "SUBMIT_BILL",
+      "description": "Формальное внесение конкретной версии законопроекта с комплектом при подтверждённом полномочии субъекта инициативы или его представителя. Авторство текста недостаточно.",
+      "candidates": "R28 / иной подтверждённый субъект инициативы",
+      "new": true,
+      "internalOnly": false
+    },
+    {
+      "code": "RECORD_EXTERNAL_EVENT",
+      "description": "Учёт подтверждённого внешнего факта по источнику, реквизитам, дате и версии текста. Не принимает внешнее решение и не тождественен публикации PUBLISH.",
+      "candidates": "Оператор внешних подтверждений / система",
+      "new": true,
+      "internalOnly": false
+    },
+    {
+      "code": "START_VOTING_SESSION",
+      "description": "Открытие подготовленной сессии по решению уполномоченного председательствующего с привязкой к вопросу и версии. Не создаёт право VOTE.",
+      "candidates": "Оператор процедуры / система",
+      "new": true,
+      "internalOnly": false
+    },
+    {
+      "code": "IMPORT_VOTING_RESULT",
+      "description": "Импорт подлинного протокола с проверкой сессии, вопроса, версии и целостности. Неизвестный или противоречивый исход оставляется на сверке.",
+      "candidates": "Оператор протоколирования / система",
+      "new": true,
+      "internalOnly": false
+    },
+    {
+      "code": "MIGRATE_DOCUMENT_FORM",
+      "description": "Перенос экземпляров на утверждённую версию формы по утверждённой карте полей и статусов, после проверки выборки и с возможностью отката. При отсутствии соответствия экземпляр остаётся на прежней версии.",
+      "candidates": "Оператор миграции / система",
+      "new": true,
+      "internalOnly": false
+    },
+    {
+      "code": "SUBMIT_FOR_APPROVAL",
+      "description": "Передача зафиксированной рабочей версии на назначенный этап согласования. Не меняет маршрут, не согласует документ и не принимает итоговое решение.",
+      "candidates": "Автор / эксперт / исполнитель своего этапа",
+      "new": true,
+      "internalOnly": false
+    },
+    {
+      "code": "SUSPEND_ACCESS_ASSIGNMENT",
+      "description": "Приостановление конкретного назначения по подтверждённому решению, без изменения его состава, области и срока; фиксируются причина, исполнитель и основание.",
+      "candidates": "Оператор выдачи по утверждённому основанию",
+      "new": true,
+      "internalOnly": false
+    },
+    {
+      "code": "RESUME_ACCESS_ASSIGNMENT",
+      "description": "Возобновление приостановленного назначения по подтверждённому решению после повторной проверки актуальности основания, версии, срока, области и SoD. Не восстанавливает истёкший мандат.",
+      "candidates": "Оператор выдачи по утверждённому основанию",
+      "new": true,
+      "internalOnly": false
+    }
+  ]
+}

@@ -1,0 +1,2126 @@
+{
+  "Activity_1qec4o7": {
+    "contract_version": "2.0",
+    "permissions": [],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "container",
+    "guards": "Контейнер не даёт самостоятельного допуска; права и назначения проверяются на каждом вложенном действии",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_0j6jsjb": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CREATE",
+      "EDIT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "Автор назначен на документ; внесение — отдельная команда",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_024fdnr": {
+    "contract_version": "2.0",
+    "permissions": [
+      "SUBMIT_BILL"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подтвержден субъект инициативы/представительство; точный состав версии; timestamp поступления",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE01",
+        "object_type": "case.stage",
+        "from_state": "DRAFT",
+        "command": "submit_bill",
+        "permission": "SUBMIT_BILL",
+        "to_state": "RECEIVED_GD",
+        "guards": [
+          "Подтверждён субъект инициативы или представитель; пакет принят каналом"
+        ],
+        "evidence": [
+          "Пакет, версия, субъект, время поступления"
+        ],
+        "assignment_context": "Внесение конкретного законопроекта; подтвержденное полномочие инициативы"
+      },
+      {
+        "transition_id": "CASE04",
+        "object_type": "case.stage",
+        "from_state": "RETURNED_COMPLETENESS",
+        "command": "resubmit_corrected_package",
+        "permission": "SUBMIT_BILL",
+        "to_state": "RECEIVED_GD",
+        "guards": [
+          "Недостатки устранены; сохранены исходное поступление и обратная связь; дальнейшее ведение дела по утвержденному профилю"
+        ],
+        "evidence": [
+          "Новая версия комплекта, связь с возвратом"
+        ],
+        "assignment_context": "Внесение исправленного комплекта"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0auq39i": {
+    "contract_version": "2.0",
+    "permissions": [
+      "EDIT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "Новая версия; прежние внесения и отказы сохраняются. case.stage=RECEIVED_GD либо RETURNED_COMPLETENESS; стадия дела не меняется",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_0qerbxj": {
+    "contract_version": "2.0",
+    "permissions": [
+      "EDIT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "Новая версия; прежние внесения и отказы сохраняются. case.stage=RECEIVED_GD либо RETURNED_COMPLETENESS; стадия дела не меняется",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_0j7egvi": {
+    "contract_version": "2.0",
+    "permissions": [
+      "REGISTER"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "registration.command",
+    "execution": "human",
+    "guards": "case.stage=RECEIVED_GD; команда создания регистрационной записи, но не подтверждение стадии REGISTERED_GD и не решение о принятии закона",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_1ab0tuk": {
+    "contract_version": "2.0",
+    "permissions": [
+      "REGISTER"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Регистрационный номер, время и подтверждённый пакет",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE02",
+        "object_type": "case.stage",
+        "from_state": "RECEIVED_GD",
+        "command": "register_receipt",
+        "permission": "REGISTER",
+        "to_state": "REGISTERED_GD",
+        "guards": [
+          "Регистрация факта поступления; техническая проверка файла не заменяет содержательную проверку"
+        ],
+        "evidence": [
+          "Номер, электронная карта, время регистрации"
+        ],
+        "assignment_context": "Регистрационный журнал ГД"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0ji2cbd": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CONFIRM_DECISION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подтверждённое решение уполномоченного органа по комплектности; причина возврата",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE03",
+        "object_type": "case.stage",
+        "from_state": "REGISTERED_GD",
+        "command": "record_completeness_return",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "RETURNED_COMPLETENESS",
+        "guards": [
+          "Есть надлежащее решение о возврате неполного комплекта; не окончательное отклонение"
+        ],
+        "evidence": [
+          "Решение о возврате, перечень недостатков"
+        ],
+        "assignment_context": "Учёт результата проверки комплекта"
+      },
+      {
+        "transition_id": "CASE05",
+        "object_type": "case.stage",
+        "from_state": "REGISTERED_GD",
+        "command": "accept_for_preparation",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "PREPARING_FIRST",
+        "guards": [
+          "Надлежащее решение о направлении; определён ответственный комитет; отказ включить сейчас в повестку не окончательное отклонение"
+        ],
+        "evidence": [
+          "Решение Совета ГД, поручение комитету"
+        ],
+        "assignment_context": "Назначение на объект и этап в своей области"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_1bbgxnc": {
+    "contract_version": "2.0",
+    "permissions": [
+      "ASSIGN_PROCESS_PARTICIPANT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "process.assignment",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_FIRST; основание назначения конкретного комитета; не произвольное полномочие системы",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_11kt4cf": {
+    "contract_version": "2.0",
+    "permissions": [
+      "COMPLETE_TASK"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "process.task",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_FIRST; поручение назначено конкретному комитету",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_19qc9bo": {
+    "contract_version": "2.0",
+    "permissions": [
+      "MANAGE_AMENDMENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_FIRST либо PREPARING_SECOND. Не даёт право формального внесения от имени парламентария",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_17gnw3m": {
+    "contract_version": "2.0",
+    "permissions": [
+      "MANAGE_AMENDMENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_FIRST либо PREPARING_SECOND. Не даёт право формального внесения от имени парламентария",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_1x3q7zs": {
+    "contract_version": "2.0",
+    "permissions": [
+      "REVIEW"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_FIRST либо PREPARING_SECOND. Назначенный предмет экспертизы; замечания по неизменяемой версии",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_0730obw": {
+    "contract_version": "2.0",
+    "permissions": [
+      "REVIEW"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_FIRST либо PREPARING_SECOND. Назначенный предмет экспертизы; замечания по неизменяемой версии",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_1nwbd8q": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CREATE_OPINION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "Заключение — отдельный документ дела, а не стадия принятия закона",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_08qvk96": {
+    "contract_version": "2.0",
+    "permissions": [
+      "APPROVE",
+      "RETURN_FOR_REVISION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "Независимый согласующий; при возврате стадия дела не откатывается к исходу первого чтения",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "DOC02",
+        "object_type": "document.version_state",
+        "from_state": "ON_APPROVAL",
+        "command": "return_opinion",
+        "permission": "RETURN_FOR_REVISION",
+        "to_state": "ON_REVISION",
+        "guards": [
+          "Согласующий назначен на этап; зафиксированы замечания"
+        ],
+        "evidence": [
+          "Замечания и задача доработки"
+        ],
+        "assignment_context": "Согласование конкретной версии заключения"
+      },
+      {
+        "transition_id": "DOC04",
+        "object_type": "document.version_state",
+        "from_state": "ON_APPROVAL",
+        "command": "agree_opinion",
+        "permission": "APPROVE",
+        "to_state": "AGREED",
+        "guards": [
+          "Есть необходимые согласования по одной версии; согласование не итоговое решение палаты"
+        ],
+        "evidence": [
+          "Решение согласующего"
+        ],
+        "assignment_context": "Согласование конкретной версии"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0lyac5m": {
+    "contract_version": "2.0",
+    "permissions": [
+      "APPROVE",
+      "RETURN_FOR_REVISION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "Независимый согласующий; при возврате стадия дела не откатывается к исходу первого чтения",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE09",
+        "object_type": "amendment_table.version_state",
+        "from_state": "ON_APPROVAL",
+        "command": "revise_amendments",
+        "permission": "RETURN_FOR_REVISION",
+        "to_state": "ON_REVISION",
+        "guards": [
+          "Есть замечания к таблице поправок; не возвращать к исходу первого чтения"
+        ],
+        "evidence": [
+          "Замечания, задача доработки, новая версия таблицы"
+        ],
+        "assignment_context": "Согласование таблицы поправок"
+      },
+      {
+        "transition_id": "AMEND03",
+        "object_type": "amendment_table.version_state",
+        "from_state": "ON_APPROVAL",
+        "command": "agree_amendment_table",
+        "permission": "APPROVE",
+        "to_state": "AGREED",
+        "guards": [
+          "Есть необходимые согласования по одной версии; case.stage остаётся PREPARING_SECOND до начала чтения"
+        ],
+        "evidence": [
+          "Решение согласующего и версия таблицы"
+        ],
+        "assignment_context": "Согласование таблицы поправок"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0z7xu5q": {
+    "contract_version": "2.0",
+    "permissions": [
+      "ROUTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Версии подготовлены и согласованы по маршруту",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_1c8rc2v": {
+    "contract_version": "2.0",
+    "permissions": [
+      "MANAGE_AGENDA"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "meeting.question",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_FIRST; подтверждённое решение о повестке и вопросе; начало чтения фиксируется отдельно",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_Notify": {
+    "contract_version": "2.0",
+    "permissions": [
+      "MANAGE_MEETING"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "meeting",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_FIRST; адресаты — допущенные участники; состав выдаваемых материалов ограничен",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_SubmitOpinion": {
+    "contract_version": "2.0",
+    "permissions": [
+      "SUBMIT_FOR_APPROVAL"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "Конкретная версия замораживается; назначаются независимый согласующий и этап",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "DOC01",
+        "object_type": "document.version_state",
+        "from_state": "DRAFT",
+        "command": "submit_opinion_for_approval",
+        "permission": "SUBMIT_FOR_APPROVAL",
+        "to_state": "ON_APPROVAL",
+        "guards": [
+          "Готовая версия уже создана CREATE_OPINION; отдельной командой заморожена и направлена назначенным согласующим"
+        ],
+        "evidence": [
+          "Версия заключения и список этапов"
+        ],
+        "assignment_context": "Эксперт назначенного дела"
+      },
+      {
+        "transition_id": "DOC03",
+        "object_type": "document.version_state",
+        "from_state": "ON_REVISION",
+        "command": "resubmit_opinion",
+        "permission": "SUBMIT_FOR_APPROVAL",
+        "to_state": "ON_APPROVAL",
+        "guards": [
+          "Создана новая версия, связь со старой сохранена; повторяются необходимые экспертизы"
+        ],
+        "evidence": [
+          "Новая версия заключения"
+        ],
+        "assignment_context": "Эксперт назначенного дела"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_SubmitAmendmentTable": {
+    "contract_version": "2.0",
+    "permissions": [
+      "SUBMIT_FOR_APPROVAL"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_SECOND; конкретная версия замораживается и передаётся независимому согласующему",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "AMEND01",
+        "object_type": "amendment_table.version_state",
+        "from_state": "DRAFT",
+        "command": "submit_amendment_table",
+        "permission": "SUBMIT_FOR_APPROVAL",
+        "to_state": "ON_APPROVAL",
+        "guards": [
+          "Готовая таблица создана MANAGE_AMENDMENT; версия заморожена и направлена назначенному согласующему"
+        ],
+        "evidence": [
+          "Версия таблицы, задача согласования"
+        ],
+        "assignment_context": "Подготовка таблицы поправок к конкретному делу"
+      },
+      {
+        "transition_id": "AMEND02",
+        "object_type": "amendment_table.version_state",
+        "from_state": "ON_REVISION",
+        "command": "resubmit_amendment_table",
+        "permission": "SUBMIT_FOR_APPROVAL",
+        "to_state": "ON_APPROVAL",
+        "guards": [
+          "Сохранены замечания, новая версия и необходимые повторные проверки"
+        ],
+        "evidence": [
+          "Новая версия таблицы и задача согласования"
+        ],
+        "assignment_context": "Доработка таблицы поправок"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_ConductFirstReading": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подтверждённое фактическое начало рассмотрения по повестке; точная версия; не право персонально принять закон",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE06",
+        "object_type": "case.stage",
+        "from_state": "PREPARING_FIRST",
+        "command": "record_first_reading_opening",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "FIRST_READING",
+        "guards": [
+          "Подтверждено фактическое начало первого чтения; подготовлена согласованная версия и повестка; открытие голосования выполняется отдельно"
+        ],
+        "evidence": [
+          "ID заседания, вопроса, версии, сессии"
+        ],
+        "assignment_context": "Учёт начала чтения по конкретному вопросу и версии"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_ConductSecondReading": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подтверждённое фактическое начало рассмотрения по повестке; точная версия; не право персонально принять закон",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE10",
+        "object_type": "case.stage",
+        "from_state": "PREPARING_SECOND",
+        "command": "record_second_reading_opening",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "SECOND_READING",
+        "guards": [
+          "Подтверждено фактическое начало второго чтения; согласована таблица поправок; точный текст и вопросы закреплены"
+        ],
+        "evidence": [
+          "Повестка, таблица поправок, вопросы, сессия"
+        ],
+        "assignment_context": "Организация конкретной сессии ГД"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_ConductThirdReading": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подтверждённое фактическое начало рассмотрения по повестке; точная версия; не право персонально принять закон",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE13",
+        "object_type": "case.stage",
+        "from_state": "PREPARING_THIRD",
+        "command": "record_third_reading_opening",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "THIRD_READING",
+        "guards": [
+          "Подтверждено фактическое начало третьего чтения; закреплены окончательный текст и повестка"
+        ],
+        "evidence": [
+          "Версия текста, вопрос, сессия"
+        ],
+        "assignment_context": "Организация конкретной сессии ГД"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_1pp6z55": {
+    "contract_version": "2.0",
+    "permissions": [],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "meeting.question",
+    "execution": "external",
+    "guards": "case.stage=FIRST_READING; укрупнённая парламентская процедура, а не действие системного оператора; допуск на заседание не даёт голоса",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_0ctb2sc": {
+    "contract_version": "2.0",
+    "permissions": [
+      "VOTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "human",
+    "guards": "Личный действующий мандат ГД; questionId+versionId; один голос; делегирование исключено",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION02",
+        "object_type": "voting_session.state",
+        "from_state": "OPEN",
+        "command": "cast_personal_vote",
+        "permission": "VOTE",
+        "to_state": "OPEN",
+        "guards": [
+          "Личное действие действующего участника палаты; сессия открыта; делегирование исключено"
+        ],
+        "evidence": [
+          "Допустимое подтверждение приема; для тайного голосования не хранить индивидуальный выбор"
+        ],
+        "assignment_context": "Личный действующий мандат в соответствующей палате/органе"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_1jrep39": {
+    "contract_version": "2.0",
+    "permissions": [
+      "VOTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "human",
+    "guards": "Личный действующий мандат ГД; отдельные вопросы поправок/редакции; все решения привязаны к версии",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION02",
+        "object_type": "voting_session.state",
+        "from_state": "OPEN",
+        "command": "cast_personal_vote",
+        "permission": "VOTE",
+        "to_state": "OPEN",
+        "guards": [
+          "Личное действие действующего участника палаты; сессия открыта; делегирование исключено"
+        ],
+        "evidence": [
+          "Допустимое подтверждение приема; для тайного голосования не хранить индивидуальный выбор"
+        ],
+        "assignment_context": "Личный действующий мандат в соответствующей палате/органе"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_1il6pq4": {
+    "contract_version": "2.0",
+    "permissions": [
+      "VOTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "human",
+    "guards": "Личный мандат ГД; текст третьего чтения зафиксирован",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION02",
+        "object_type": "voting_session.state",
+        "from_state": "OPEN",
+        "command": "cast_personal_vote",
+        "permission": "VOTE",
+        "to_state": "OPEN",
+        "guards": [
+          "Личное действие действующего участника палаты; сессия открыта; делегирование исключено"
+        ],
+        "evidence": [
+          "Допустимое подтверждение приема; для тайного голосования не хранить индивидуальный выбор"
+        ],
+        "assignment_context": "Личный действующий мандат в соответствующей палате/органе"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0j77ltr": {
+    "contract_version": "2.0",
+    "permissions": [
+      "VOTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "human",
+    "guards": "Личный мандат СФ, вопрос и соответствующий состав органа",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION02",
+        "object_type": "voting_session.state",
+        "from_state": "OPEN",
+        "command": "cast_personal_vote",
+        "permission": "VOTE",
+        "to_state": "OPEN",
+        "guards": [
+          "Личное действие действующего участника палаты; сессия открыта; делегирование исключено"
+        ],
+        "evidence": [
+          "Допустимое подтверждение приема; для тайного голосования не хранить индивидуальный выбор"
+        ],
+        "assignment_context": "Личный действующий мандат в соответствующей палате/органе"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_StartFirstVoting": {
+    "contract_version": "2.0",
+    "permissions": [
+      "START_VOTING_SESSION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "human",
+    "guards": "Основание: отдельное решение председательствующего с PUT_TO_VOTE; объект и точная версия; не право личного голоса",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION01",
+        "object_type": "voting_session.state",
+        "from_state": "PREPARED",
+        "command": "open_session",
+        "permission": "START_VOTING_SESSION",
+        "to_state": "OPEN",
+        "guards": [
+          "Есть подтвержденное PUT_TO_VOTE; перечень голосующих рассчитан из мандата, состава и регламента"
+        ],
+        "evidence": [
+          "ID вопроса, версии, заседания, сессии"
+        ],
+        "assignment_context": "Организатор голосования; не личный голос участника"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_StartSecondVoting": {
+    "contract_version": "2.0",
+    "permissions": [
+      "START_VOTING_SESSION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "human",
+    "guards": "Основание: отдельное решение председательствующего с PUT_TO_VOTE; объект и точная версия; не право личного голоса",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION01",
+        "object_type": "voting_session.state",
+        "from_state": "PREPARED",
+        "command": "open_session",
+        "permission": "START_VOTING_SESSION",
+        "to_state": "OPEN",
+        "guards": [
+          "Есть подтвержденное PUT_TO_VOTE; перечень голосующих рассчитан из мандата, состава и регламента"
+        ],
+        "evidence": [
+          "ID вопроса, версии, заседания, сессии"
+        ],
+        "assignment_context": "Организатор голосования; не личный голос участника"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_StartThirdVoting": {
+    "contract_version": "2.0",
+    "permissions": [
+      "START_VOTING_SESSION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "human",
+    "guards": "Основание: отдельное решение председательствующего с PUT_TO_VOTE; объект и точная версия; не право личного голоса",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION01",
+        "object_type": "voting_session.state",
+        "from_state": "PREPARED",
+        "command": "open_session",
+        "permission": "START_VOTING_SESSION",
+        "to_state": "OPEN",
+        "guards": [
+          "Есть подтвержденное PUT_TO_VOTE; перечень голосующих рассчитан из мандата, состава и регламента"
+        ],
+        "evidence": [
+          "ID вопроса, версии, заседания, сессии"
+        ],
+        "assignment_context": "Организатор голосования; не личный голос участника"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_StartSFVoting": {
+    "contract_version": "2.0",
+    "permissions": [
+      "START_VOTING_SESSION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "human",
+    "guards": "Основание: отдельное решение председательствующего с PUT_TO_VOTE; объект и точная версия; не право личного голоса",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION01",
+        "object_type": "voting_session.state",
+        "from_state": "PREPARED",
+        "command": "open_session",
+        "permission": "START_VOTING_SESSION",
+        "to_state": "OPEN",
+        "guards": [
+          "Есть подтвержденное PUT_TO_VOTE; перечень голосующих рассчитан из мандата, состава и регламента"
+        ],
+        "evidence": [
+          "ID вопроса, версии, заседания, сессии"
+        ],
+        "assignment_context": "Организатор голосования; не личный голос участника"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_Protocol": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_MINUTES"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "Протокол/стенограмма заседания; результат подсчёта не изменяется; направление на согласование, утверждение и подпись по отдельному документному маршруту",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_ConfirmFirstDecision": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CONFIRM_DECISION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подлинный протокол, завершённая сессия, questionId/versionId, правило подсчёта и решение органа; неизвестный/прерванный исход блокирует переход",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE07",
+        "object_type": "case.stage",
+        "from_state": "FIRST_READING",
+        "command": "confirm_first_reading_adoption",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "PREPARING_SECOND",
+        "guards": [
+          "Завершённая сессия; подтверждённое решение ГД о принятии в первом чтении"
+        ],
+        "evidence": [
+          "Протокол, постановление, точная версия"
+        ],
+        "assignment_context": "Назначение на объект и этап в своей области"
+      },
+      {
+        "transition_id": "CASE08",
+        "object_type": "case.stage",
+        "from_state": "FIRST_READING",
+        "command": "confirm_first_reading_rejection",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "REJECTED_FINAL",
+        "guards": [
+          "Подтверждено окончательное отклонение ГД; отрицательная экспертиза сама по себе не решение палаты"
+        ],
+        "evidence": [
+          "Постановление об отклонении"
+        ],
+        "assignment_context": "Назначение на объект и этап в своей области"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_ConfirmSecondDecision": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CONFIRM_DECISION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подлинный протокол, завершённая сессия, questionId/versionId, правило подсчёта и решение органа; неизвестный/прерванный исход блокирует переход",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE11",
+        "object_type": "case.stage",
+        "from_state": "SECOND_READING",
+        "command": "confirm_second_reading_adoption",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "PREPARING_THIRD",
+        "guards": [
+          "Есть подтверждённое решение ГД и результаты вопросов по поправкам"
+        ],
+        "evidence": [
+          "Протоколы, постановление, новая редакция"
+        ],
+        "assignment_context": "Назначение на объект и этап в своей области"
+      },
+      {
+        "transition_id": "CASE12",
+        "object_type": "case.stage",
+        "from_state": "SECOND_READING",
+        "command": "confirm_second_reading_rejection",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "REJECTED_FINAL",
+        "guards": [
+          "Подтверждено окончательное отклонение; специальные разрешённые возвраты задаются отдельным профилем"
+        ],
+        "evidence": [
+          "Постановление ГД"
+        ],
+        "assignment_context": "Назначение на объект и этап в своей области"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_ConfirmThirdDecision": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CONFIRM_DECISION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подлинный протокол, завершённая сессия, questionId/versionId, правило подсчёта и решение органа; неизвестный/прерванный исход блокирует переход",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE14",
+        "object_type": "case.stage",
+        "from_state": "THIRD_READING",
+        "command": "confirm_third_reading_adoption",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "ADOPTED_GD",
+        "guards": [
+          "Подтверждено принятие ГД по применимому профилю акта"
+        ],
+        "evidence": [
+          "Постановление ГД и принятая версия"
+        ],
+        "assignment_context": "Назначение на объект и этап в своей области"
+      },
+      {
+        "transition_id": "CASE15",
+        "object_type": "case.stage",
+        "from_state": "THIRD_READING",
+        "command": "confirm_third_reading_rejection",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "REJECTED_FINAL",
+        "guards": [
+          "Подтверждено окончательное отклонение; отсутствие результата не равно отклонению"
+        ],
+        "evidence": [
+          "Постановление ГД"
+        ],
+        "assignment_context": "Назначение на объект и этап в своей области"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_ConfirmSFDecision": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CONFIRM_DECISION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подлинный протокол, завершённая сессия, questionId/versionId, правило подсчёта и решение органа; неизвестный/прерванный исход блокирует переход",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE18",
+        "object_type": "case.stage",
+        "from_state": "REVIEW_SF",
+        "command": "confirm_sf_approval",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "APPROVED_SF",
+        "guards": [
+          "Подтверждено одобрение СФ, а не только импортирован подсчёт"
+        ],
+        "evidence": [
+          "Постановление/подтвержденный протокол СФ"
+        ],
+        "assignment_context": "Назначение на объект и этап в своей области"
+      },
+      {
+        "transition_id": "CASE19",
+        "object_type": "case.stage",
+        "from_state": "REVIEW_SF",
+        "command": "confirm_sf_rejection",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "REJECTED_SF",
+        "guards": [
+          "Подтверждено отклонение СФ; это не финальное закрытие всего дела"
+        ],
+        "evidence": [
+          "Постановление СФ"
+        ],
+        "assignment_context": "Назначение на объект и этап в своей области"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_176pb74": {
+    "contract_version": "2.0",
+    "permissions": [
+      "EDIT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "case.stage=PREPARING_THIRD; учитываются только принятые поправки; текст для третьего чтения фиксируется",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_0ald8we": {
+    "contract_version": "2.0",
+    "permissions": [
+      "ROUTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "package.delivery_state",
+    "execution": "human",
+    "guards": "case.stage=ADOPTED_GD; постановление ГД и точная принятая версия; формирование не равно получению СФ",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_ConfirmReceipt": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECEIVE",
+      "REGISTER"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "package.delivery_state",
+    "execution": "human",
+    "guards": "case.stage=ADOPTED_GD→RECEIVED_SF как отдельный системный эффект регистрации; квитанция получателя о точном пакете; отметки отправки и получения раздельны",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE16",
+        "object_type": "case.stage",
+        "from_state": "ADOPTED_GD",
+        "command": "record_sf_receipt",
+        "permission": "REGISTER",
+        "to_state": "RECEIVED_SF",
+        "guards": [
+          "Получатель подтвердил точный состав; отправка без квитанции не меняет стадию на поступление"
+        ],
+        "evidence": [
+          "Квитанция СФ, регистрация, обе отметки времени"
+        ],
+        "assignment_context": "Регистрационный журнал СФ"
+      },
+      {
+        "transition_id": "PACKAGE02",
+        "object_type": "package.delivery_state",
+        "from_state": "SENT",
+        "command": "register_confirmed_receipt",
+        "permission": "REGISTER",
+        "to_state": "ACKNOWLEDGED",
+        "guards": [
+          "Квитанция соответствует полному манифесту и versionId; повтор идемпотентен"
+        ],
+        "evidence": [
+          "Квитанция, состав, целостность"
+        ],
+        "assignment_context": "Контроль получения точного пакета"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_16j5kzy": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Заключение ответственного комитета, повестка, точный текст и факт начала рассмотрения подтверждены",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE17",
+        "object_type": "case.stage",
+        "from_state": "RECEIVED_SF",
+        "command": "record_sf_review_opening",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "REVIEW_SF",
+        "guards": [
+          "Подтверждено фактическое начало рассмотрения зарегистрированного закона по применимому маршруту СФ"
+        ],
+        "evidence": [
+          "Заключение ответственного комитета, материалы рассмотрения"
+        ],
+        "assignment_context": "Рассмотрение конкретного дела в СФ"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_1091buj": {
+    "contract_version": "2.0",
+    "permissions": [
+      "ROUTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "package.delivery_state",
+    "execution": "human",
+    "guards": "case.stage=APPROVED_SF; подтверждённое решение СФ и точный текст",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_RecordSFReturn": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подлинное постановление СФ и зарегистрированный возврат; комиссия не возникает автоматически",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE21",
+        "object_type": "case.stage",
+        "from_state": "REJECTED_SF",
+        "command": "record_return_from_sf",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "DISAGREEMENTS",
+        "guards": [
+          "Получен закон и постановление СФ; выбор комиссии либо повторного голосования не предопределён"
+        ],
+        "evidence": [
+          "Пакет возврата, решение СФ"
+        ],
+        "assignment_context": "Учёт подтверждённого возврата в ГД"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_OverrideSF": {
+    "contract_version": "2.0",
+    "permissions": [],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "external",
+    "guards": "Укрупнённая внешняя процедура; не выдаёт пользователю право принять закон",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_RecordOverrideSF": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CONFIRM_DECISION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Прежний текст/хеш версии; подлинное повторное решение и требуемый порог. Недостаточный порог сохраняет разногласия; новая версия не считается преодолением отклонения",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE23",
+        "object_type": "case.stage",
+        "from_state": "DISAGREEMENTS",
+        "command": "confirm_override_sf",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "READOPTED_GD",
+        "guards": [
+          "Подтверждено повторное принятие прежнего текста по применимому порогу"
+        ],
+        "evidence": [
+          "Протокол повторного голосования, постановление, тот же versionId"
+        ],
+        "assignment_context": "Учёт решения ГД о преодолении отклонения СФ"
+      },
+      {
+        "transition_id": "CASE24",
+        "object_type": "case.stage",
+        "from_state": "DISAGREEMENTS",
+        "command": "confirm_failed_override_sf",
+        "permission": "CONFIRM_DECISION",
+        "to_state": "DISAGREEMENTS",
+        "guards": [
+          "Нет решения, допускающего дальнейшую передачу; отсутствие порога не порождает принятия"
+        ],
+        "evidence": [
+          "Протокол и решение о дальнейшем действии"
+        ],
+        "assignment_context": "Дальнейшая процедура по отдельному основанию"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_JointApproval": {
+    "contract_version": "2.0",
+    "permissions": [
+      "MANAGE_AMENDMENT",
+      "CREATE_OPINION"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "document.version_state",
+    "execution": "human",
+    "guards": "case.stage=DISAGREEMENTS; решения обеих палат о процедуре и назначении комиссии; рекомендации не принимают закон",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_RecordJointResult": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Новая редакция сохраняется отдельно; externalProcedure.state=PENDING до подтверждения собственного маршрута",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE22",
+        "object_type": "case.stage",
+        "from_state": "DISAGREEMENTS",
+        "command": "record_joint_commission_result",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "DISAGREEMENTS",
+        "guards": [
+          "Комиссия образована по решениям палат; результат не заменяет решения палат; новая редакция получает свой профиль рассмотрения"
+        ],
+        "evidence": [
+          "Решения палат, протокол комиссии, новая версия"
+        ],
+        "assignment_context": "Учёт согласительной процедуры; externalProcedure.state=PENDING"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_1n4wdet": {
+    "contract_version": "2.0",
+    "permissions": [],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "external",
+    "guards": "Решение принимается внешним уполномоченным органом, а не ролью платформы",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_RecordPresidentReceipt": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подлинная квитанция/регистрация получателя о точном пакете; отправка сама по себе не подтверждает приём",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE27",
+        "object_type": "case.stage",
+        "from_state": "SENT_PRESIDENT",
+        "command": "record_president_receipt",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "PRESIDENT_REVIEW",
+        "guards": [
+          "Получено подтверждение поступления; одна отправка не доказывает прием"
+        ],
+        "evidence": [
+          "Квитанция/внешний регистрационный факт"
+        ],
+        "assignment_context": "Учёт внешних событий Президента"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_RecordPresidentDecision": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Подлинные реквизиты решения/подписи; вето/КС — разные исходы; внешний маршрут PENDING, если продолжение не подтверждено",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE28",
+        "object_type": "case.stage",
+        "from_state": "PRESIDENT_REVIEW",
+        "command": "record_president_signature",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "SIGNED",
+        "guards": [
+          "Подтверждена подпись уполномоченного внешнего субъекта по точному тексту"
+        ],
+        "evidence": [
+          "Подписанный акт, реквизиты подписи и версия"
+        ],
+        "assignment_context": "Учёт внешнего события; не право подписать за Президента"
+      },
+      {
+        "transition_id": "CASE29",
+        "object_type": "case.stage",
+        "from_state": "PRESIDENT_REVIEW",
+        "command": "record_president_veto",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "PRESIDENT_VETO",
+        "guards": [
+          "Получено подтверждённое отклонение Президента; автоматическое закрытие запрещено"
+        ],
+        "evidence": [
+          "Документ отклонения, дата, редакция"
+        ],
+        "assignment_context": "Внешнее продолжение externalProcedure.state=PENDING"
+      },
+      {
+        "transition_id": "CASE30",
+        "object_type": "case.stage",
+        "from_state": "PRESIDENT_REVIEW",
+        "command": "record_constitutional_referral",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "CONSTITUTIONAL_REVIEW",
+        "guards": [
+          "Подтверждено обращение в КС по применимой процедуре; приостановлен только применимый срок"
+        ],
+        "evidence": [
+          "Внешний документ обращения, тип процедуры, срок"
+        ],
+        "assignment_context": "Внешний профиль конституционного контроля"
+      },
+      {
+        "transition_id": "CASE37",
+        "object_type": "case.stage",
+        "from_state": "CONSTITUTIONAL_REVIEW",
+        "command": "record_signature_after_constitutional_clearance",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "SIGNED",
+        "guards": [
+          "Результат КС допускает продолжение; получено надлежащее подтверждение последующей подписи Президента по той же версии; не автоматический итог КС"
+        ],
+        "evidence": [
+          "Акт КС, внешняя подпись, версия и реквизиты"
+        ],
+        "assignment_context": "Учёт подтверждённой внешней подписи после КС"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_RecordKSResult": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Решение КС не заменяет последующее подтверждение решения/подписи Президента; внешний маршрут PENDING",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE31",
+        "object_type": "case.stage",
+        "from_state": "CONSTITUTIONAL_REVIEW",
+        "command": "record_constitutional_clearance",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "CONSTITUTIONAL_REVIEW",
+        "guards": [
+          "Подтверждён результат КС, допускающий дальнейшее внешнее продолжение; clearanceConfirmed=true; стадия сохраняется до подтвержденного следующего решения"
+        ],
+        "evidence": [
+          "Акт КС, применимый профиль и срок"
+        ],
+        "assignment_context": "Учёт внешнего результата КС"
+      },
+      {
+        "transition_id": "CASE32",
+        "object_type": "case.stage",
+        "from_state": "CONSTITUTIONAL_REVIEW",
+        "command": "record_constitutional_block",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "CONSTITUTIONAL_REVIEW",
+        "guards": [
+          "Внешний результат препятствует дальнейшему маршруту; продолжение только по отдельному профилю"
+        ],
+        "evidence": [
+          "Акт КС, externalProcedure.state=PENDING"
+        ],
+        "assignment_context": "Учёт внешнего результата КС"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0e4abpj": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "human",
+    "guards": "Официальный источник, дата, реквизиты и полнота точного текста; вступление в силу отдельным полем",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE34",
+        "object_type": "case.stage",
+        "from_state": "SIGNED",
+        "command": "record_official_publication",
+        "permission": "RECORD_EXTERNAL_EVENT",
+        "to_state": "OFFICIALLY_PUBLISHED",
+        "guards": [
+          "Подтверждено официальное опубликование полного текста в предусмотренном источнике; PUBLISH нашего сайта недостаточно"
+        ],
+        "evidence": [
+          "Источник, дата, полный текст, связь с подписанной версией"
+        ],
+        "assignment_context": "Учёт факта официального опубликования"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_03k1lid": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RUN_EXPORT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "archive.state",
+    "execution": "human",
+    "guards": "Законодательный маршрут завершён либо остановлен по подтверждённому решению; опись, версии и история сохранены",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "ARCHIVE00",
+        "object_type": "archive.state",
+        "from_state": "PENDING",
+        "command": "prepare_archive_package",
+        "permission": "RUN_EXPORT",
+        "to_state": "PENDING",
+        "guards": [
+          "Определены дело, версии, опись и утвержденное основание архивирования; подлинники сохраняются"
+        ],
+        "evidence": [
+          "Архивная опись и манифест"
+        ],
+        "assignment_context": "Подготовка разрешенной архивной выгрузки"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_ConfirmArchiveAcceptance": {
+    "contract_version": "2.0",
+    "permissions": [
+      "VERIFY_DELIVERY"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "archive.state",
+    "execution": "human",
+    "guards": "Квитанция, контрольные суммы, состав, доступность и возможность восстановления; стадия дела не изменяется",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "ARCHIVE04",
+        "object_type": "archive.state",
+        "from_state": "VERIFIED",
+        "command": "record_archival_acceptance",
+        "permission": "VERIFY_DELIVERY",
+        "to_state": "ARCHIVED",
+        "guards": [
+          "Приём на хранение подтверждён; archive.state не заменяет case.stage"
+        ],
+        "evidence": [
+          "Архивная опись и квитанция"
+        ],
+        "assignment_context": "Контроль приёма на хранение"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_RecordReceiptGD": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECEIVE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "case.stage",
+    "execution": "service",
+    "guards": "Идемпотентная регистрация факта получения, не окончательная содержательная проверка",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_0qmdeul": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CHECK_INTEGRITY"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "package",
+    "execution": "service",
+    "guards": "Только техническая валидация; официальное решение о возврате оформляется после регистрации",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_1oxu8e6": {
+    "contract_version": "2.0",
+    "permissions": [
+      "REGISTER"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "registration.record",
+    "execution": "service",
+    "guards": "case.stage=RECEIVED_GD; сервисная запись по авторизованной команде; REGISTERED_GD только после подтверждения Activity_1ab0tuk",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_04ol7dy": {
+    "contract_version": "2.0",
+    "permissions": [
+      "ROUTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "notification",
+    "execution": "service",
+    "guards": "Сообщается подлинное решение; сервис не создаёт основание отказа",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_12vz1zy": {
+    "contract_version": "2.0",
+    "permissions": [
+      "IMPORT_VOTING_RESULT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "service",
+    "guards": "Подлинный завершённый результат, точный вопрос и версия; неизвестный/прерванный исход → import.state=NEEDS_RECONCILIATION и отдельный учёт прерывания, этот переход не выполняется; case.stage здесь не меняется",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION03",
+        "object_type": "voting_session.state",
+        "from_state": "OPEN",
+        "command": "import_completed_result",
+        "permission": "IMPORT_VOTING_RESULT",
+        "to_state": "COMPLETED",
+        "guards": [
+          "Результат из утвержденного источника согласован по sessionId, questionId, versionId; неизвестный исход требует сверки"
+        ],
+        "evidence": [
+          "Протокол источника и итог сессии"
+        ],
+        "assignment_context": "Импорт результатов конкретной системы голосования"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_10h4qcv": {
+    "contract_version": "2.0",
+    "permissions": [
+      "IMPORT_VOTING_RESULT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "service",
+    "guards": "Подлинный завершённый результат, точный вопрос и версия; неизвестный/прерванный исход → import.state=NEEDS_RECONCILIATION и отдельный учёт прерывания, этот переход не выполняется; case.stage здесь не меняется",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION03",
+        "object_type": "voting_session.state",
+        "from_state": "OPEN",
+        "command": "import_completed_result",
+        "permission": "IMPORT_VOTING_RESULT",
+        "to_state": "COMPLETED",
+        "guards": [
+          "Результат из утвержденного источника согласован по sessionId, questionId, versionId; неизвестный исход требует сверки"
+        ],
+        "evidence": [
+          "Протокол источника и итог сессии"
+        ],
+        "assignment_context": "Импорт результатов конкретной системы голосования"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0dj0ev9": {
+    "contract_version": "2.0",
+    "permissions": [
+      "IMPORT_VOTING_RESULT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "service",
+    "guards": "Подлинный завершённый результат, точный вопрос и версия; неизвестный/прерванный исход → import.state=NEEDS_RECONCILIATION и отдельный учёт прерывания, этот переход не выполняется; case.stage здесь не меняется",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION03",
+        "object_type": "voting_session.state",
+        "from_state": "OPEN",
+        "command": "import_completed_result",
+        "permission": "IMPORT_VOTING_RESULT",
+        "to_state": "COMPLETED",
+        "guards": [
+          "Результат из утвержденного источника согласован по sessionId, questionId, versionId; неизвестный исход требует сверки"
+        ],
+        "evidence": [
+          "Протокол источника и итог сессии"
+        ],
+        "assignment_context": "Импорт результатов конкретной системы голосования"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_15u3m4x": {
+    "contract_version": "2.0",
+    "permissions": [
+      "IMPORT_VOTING_RESULT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "voting_session.state",
+    "execution": "service",
+    "guards": "Подлинный завершённый результат, точный вопрос и версия; неизвестный/прерванный исход → import.state=NEEDS_RECONCILIATION и отдельный учёт прерывания, этот переход не выполняется; case.stage здесь не меняется",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "SESSION03",
+        "object_type": "voting_session.state",
+        "from_state": "OPEN",
+        "command": "import_completed_result",
+        "permission": "IMPORT_VOTING_RESULT",
+        "to_state": "COMPLETED",
+        "guards": [
+          "Результат из утвержденного источника согласован по sessionId, questionId, versionId; неизвестный исход требует сверки"
+        ],
+        "evidence": [
+          "Протокол источника и итог сессии"
+        ],
+        "assignment_context": "Импорт результатов конкретной системы голосования"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0f0jqlr": {
+    "contract_version": "2.0",
+    "permissions": [
+      "ROUTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "package.delivery_state",
+    "execution": "service",
+    "guards": "case.stage=ADOPTED_GD; доставка фиксирует отправку; RECEIVED_SF только по регистрации получателя",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "PACKAGE01",
+        "object_type": "package.delivery_state",
+        "from_state": "PREPARED",
+        "command": "send_package",
+        "permission": "ROUTE",
+        "to_state": "SENT",
+        "guards": [
+          "Пакет содержит закрепленные версии, манифест и адресата"
+        ],
+        "evidence": [
+          "Время отправки, packageId"
+        ],
+        "assignment_context": "Передача пакета назначенному получателю"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0zmnzmp": {
+    "contract_version": "2.0",
+    "permissions": [
+      "ROUTE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "package.delivery_state",
+    "execution": "service",
+    "guards": "case.stage=APPROVED_SF либо READOPTED_GD→SENT_PRESIDENT как отдельный эффект отправки; PRESIDENT_REVIEW только Activity_RecordPresidentReceipt",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "CASE25",
+        "object_type": "case.stage",
+        "from_state": "APPROVED_SF",
+        "command": "send_to_president",
+        "permission": "ROUTE",
+        "to_state": "SENT_PRESIDENT",
+        "guards": [
+          "Передана неизменённая версия и пакет надлежащего основания"
+        ],
+        "evidence": [
+          "Манифест пакета, время отправки"
+        ],
+        "assignment_context": "Межведомственная передача утверждённого пакета"
+      },
+      {
+        "transition_id": "CASE26",
+        "object_type": "case.stage",
+        "from_state": "READOPTED_GD",
+        "command": "send_to_president",
+        "permission": "ROUTE",
+        "to_state": "SENT_PRESIDENT",
+        "guards": [
+          "Передана неизменённая версия и пакет надлежащего основания"
+        ],
+        "evidence": [
+          "Манифест пакета, время отправки"
+        ],
+        "assignment_context": "Межведомственная передача утверждённого пакета"
+      },
+      {
+        "transition_id": "PACKAGE01",
+        "object_type": "package.delivery_state",
+        "from_state": "PREPARED",
+        "command": "send_package",
+        "permission": "ROUTE",
+        "to_state": "SENT",
+        "guards": [
+          "Пакет содержит закрепленные версии, манифест и адресата"
+        ],
+        "evidence": [
+          "Время отправки, packageId"
+        ],
+        "assignment_context": "Передача пакета назначенному получателю"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_0falntw": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RECORD_EXTERNAL_EVENT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "publication.evidence",
+    "execution": "service",
+    "guards": "case.stage=SIGNED; интеграция получает факт из разрешённого официального источника; не публикует закон сама и не подтверждает стадию публикации",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  },
+  "Activity_0b064pv": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RUN_EXPORT"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "archive.state",
+    "execution": "service",
+    "guards": "Без удаления; пакет и история доступны до и после передачи",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "ARCHIVE01",
+        "object_type": "archive.state",
+        "from_state": "PENDING",
+        "command": "run_archive_export",
+        "permission": "RUN_EXPORT",
+        "to_state": "EXPORTED",
+        "guards": [
+          "Завершён маршрут либо утверждена независимая выгрузка; оперативные подлинники ещё не удаляются"
+        ],
+        "evidence": [
+          "Манифест, контрольные суммы, адресат"
+        ],
+        "assignment_context": "Выгрузка утвержденного состава"
+      },
+      {
+        "transition_id": "ARCHIVE08",
+        "object_type": "archive.state",
+        "from_state": "FAILED",
+        "command": "retry_archive_export",
+        "permission": "RUN_EXPORT",
+        "to_state": "EXPORTED",
+        "guards": [
+          "Причина сбоя учтена; повтор использует тот же пакет либо явно новую версию; удаление блокировано"
+        ],
+        "evidence": [
+          "Журнал повтора и packageId"
+        ],
+        "assignment_context": "Повтор разрешенной выгрузки"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_VerifyArchiveReceipt": {
+    "contract_version": "2.0",
+    "permissions": [
+      "VERIFY_DELIVERY"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "archive.state",
+    "execution": "service",
+    "guards": "receiptConfirmed по квитанции точного пакета; VERIFIED ещё не наступает; отказ не продвигает дело",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "ARCHIVE02",
+        "object_type": "archive.state",
+        "from_state": "EXPORTED",
+        "command": "verify_archive_delivery",
+        "permission": "VERIFY_DELIVERY",
+        "to_state": "EXPORTED",
+        "guards": [
+          "Есть подтверждение полного состава; при ошибке сохранить исходные данные"
+        ],
+        "evidence": [
+          "Квитанция полного приёма"
+        ],
+        "assignment_context": "Контроль архивной доставки"
+      },
+      {
+        "transition_id": "ARCHIVE06",
+        "object_type": "archive.state",
+        "from_state": "EXPORTED",
+        "command": "record_archive_receipt_failure",
+        "permission": "VERIFY_DELIVERY",
+        "to_state": "FAILED",
+        "guards": [
+          "Нет подтверждения полного состава либо доступности; подлинники сохраняются"
+        ],
+        "evidence": [
+          "Ошибка или частичная квитанция"
+        ],
+        "assignment_context": "Контроль архивной доставки"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_VerifyArchiveAvailability": {
+    "contract_version": "2.0",
+    "permissions": [
+      "VERIFY_DELIVERY"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "archive.state",
+    "execution": "service",
+    "guards": "receiptConfirmed AND integrityVerified AND archiveReadable AND recoverabilityConfirmed; только все проверки дают VERIFIED",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "ARCHIVE06",
+        "object_type": "archive.state",
+        "from_state": "EXPORTED",
+        "command": "record_archive_receipt_failure",
+        "permission": "VERIFY_DELIVERY",
+        "to_state": "FAILED",
+        "guards": [
+          "Нет подтверждения полного состава либо доступности; подлинники сохраняются"
+        ],
+        "evidence": [
+          "Ошибка или частичная квитанция"
+        ],
+        "assignment_context": "Контроль архивной доставки"
+      },
+      {
+        "transition_id": "ARCHIVE09",
+        "object_type": "archive.state",
+        "from_state": "EXPORTED",
+        "command": "verify_archive_availability",
+        "permission": "VERIFY_DELIVERY",
+        "to_state": "VERIFIED",
+        "guards": [
+          "Квитанция и целостность уже подтверждены; доступность и возможность восстановления проверены; все три флага true"
+        ],
+        "evidence": [
+          "Полная квитанция, протокол целостности и проверки доступа"
+        ],
+        "assignment_context": "Контроль завершения проверки архива"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_VerifyArchiveIntegrity": {
+    "contract_version": "2.0",
+    "permissions": [
+      "CHECK_INTEGRITY"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "archive.state",
+    "execution": "service",
+    "guards": "integrityVerified по составу и контрольным суммам; общий VERIFIED лишь после проверки доступности",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [
+      {
+        "transition_id": "ARCHIVE03",
+        "object_type": "archive.state",
+        "from_state": "EXPORTED",
+        "command": "verify_archive_integrity",
+        "permission": "CHECK_INTEGRITY",
+        "to_state": "EXPORTED",
+        "guards": [
+          "Совпадают версии/хэши; флаг integrityVerified=true; общий VERIFIED требует также квитанции и доступности"
+        ],
+        "evidence": [
+          "Проверка состава, целостности и доступности"
+        ],
+        "assignment_context": "Проверка архивного пакета"
+      },
+      {
+        "transition_id": "ARCHIVE07",
+        "object_type": "archive.state",
+        "from_state": "EXPORTED",
+        "command": "record_archive_integrity_failure",
+        "permission": "CHECK_INTEGRITY",
+        "to_state": "FAILED",
+        "guards": [
+          "Не подтверждены целостность либо доступность; подлинники сохраняются"
+        ],
+        "evidence": [
+          "Протокол проверки и ошибка"
+        ],
+        "assignment_context": "Контроль архивной доставки"
+      }
+    ],
+    "effect_coverage": "registered"
+  },
+  "Activity_Recovery": {
+    "contract_version": "2.0",
+    "permissions": [
+      "RESTORE"
+    ],
+    "permission_mode": "exact_command; each permission must cover its object in one assignment",
+    "operation_object": "archive.state",
+    "execution": "human",
+    "guards": "Восстанавливается копия; последующий RUN_EXPORT повторяет экспорт FAILED→EXPORTED. Техническое восстановление не меняет решения/тексты и не даёт бизнес-подпись",
+    "role_binding": "no predefined role; check atomic permissions",
+    "assignment_rule": "one assignment covers permission+scope+object+time+basis",
+    "state_transition": "system effect of accepted command only",
+    "effects": [],
+    "effect_coverage": "no_registered_transition",
+    "state_note": "No transition of a registered field is attributed to this step; object and process prerequisites remain in guards."
+  }
+}

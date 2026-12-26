@@ -1,0 +1,587 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:links="urn:biznesgos:bpmn-links" id="Definitions_LegislativeOverview" targetNamespace="urn:biznesgos:legislative-overview" xmlns:submission="urn:ru:duma:submission" xmlns:prep2="urn:ru:duma:prep-second" xmlns:prep3="urn:ru:duma:prep-third" xmlns:detail="http://example.com/bpmn">
+  <bpmn:import importType="http://www.omg.org/spec/BPMN/20100524/MODEL" location="%D0%92%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0_%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D0%BE%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0.bpmn" namespace="urn:ru:duma:submission" />
+  <bpmn:import importType="http://www.omg.org/spec/BPMN/20100524/MODEL" location="%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%B5%20%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D0%B5.bpmn" namespace="http://example.com/bpmn" />
+  <bpmn:import importType="http://www.omg.org/spec/BPMN/20100524/MODEL" location="1-2.bpmn" namespace="urn:ru:duma:prep-second" />
+  <bpmn:import importType="http://www.omg.org/spec/BPMN/20100524/MODEL" location="%D0%92%D1%82%D0%BE%D1%80%D0%BE%D0%B5%20%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D0%B5.bpmn" namespace="http://example.com/bpmn" />
+  <bpmn:import importType="http://www.omg.org/spec/BPMN/20100524/MODEL" location="2-3.bpmn" namespace="urn:ru:duma:prep-third" />
+  <bpmn:import importType="http://www.omg.org/spec/BPMN/20100524/MODEL" location="%D0%A2%D1%80%D0%B5%D1%82%D1%8C%D0%B5%20%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D0%B5.bpmn" namespace="http://example.com/bpmn" />
+  <bpmn:import importType="http://www.omg.org/spec/BPMN/20100524/MODEL" location="%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%A1%D0%A4.bpmn" namespace="http://example.com/bpmn" />
+  <bpmn:import importType="http://www.omg.org/spec/BPMN/20100524/MODEL" location="%D0%A0%D0%B0%D1%81%D1%81%D0%BC.bpmn" namespace="http://example.com/bpmn" />
+  <bpmn:import importType="http://www.omg.org/spec/BPMN/20100524/MODEL" location="%D0%9E%D0%B4%D0%BD%D0%BE%D0%B1%D1%80.bpmn" namespace="http://example.com/bpmn" />
+  <bpmn:collaboration id="Collaboration_Overview">
+    <bpmn:participant id="Participant_Overview" name="Прохождение проекта федерального закона" processRef="Process_Overview" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Overview" name="Прохождение проекта федерального закона" isExecutable="false">
+    <bpmn:documentation>Один экземпляр соответствует одному законопроекту. Дорожки объединяют участников по этапам работы. Вызовы ссылаются на процессы из соседних файлов. У каждого чтения показаны только результаты, меняющие этап. Повторное поступление согласованного текста запускает подготовку в Совете Федерации заново. Граница процесса — направление закона Президенту РФ либо завершение рассмотрения без принятия закона.</bpmn:documentation>
+    <bpmn:laneSet id="Lanes_Overview">
+      <bpmn:lane id="Lane_Preparation" name="Инициатор и органы Госдумы">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Submission</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>FirstPrep</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Prep2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Prep3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Duma" name="Государственная Дума">
+        <bpmn:flowNodeRef>Call_First</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reject1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MergeSecond</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Second</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reject2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_Third</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reject3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Council" name="Совет Федерации">
+        <bpmn:flowNodeRef>MergeCouncil</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_SFPrep</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Call_SFReview</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Chambers" name="Обе палаты Федерального Собрания">
+        <bpmn:flowNodeRef>Call_SFOutcome</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Delivered</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Stopped</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>RejectSF</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Законодательная инициатива">
+      <bpmn:outgoing>Flow_Start_Submission</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:callActivity id="Call_Submission" name="Внести и зарегистрировать законопроект" calledElement="submission:Submission">
+      <bpmn:documentation>Подробная схема — Внесение_и_подготовка_законопроекта.bpmn. От подготовки пакета инициатором до регистрации в Государственной Думе.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <links:source href="%D0%92%D0%BD%D0%B5%D1%81%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B8_%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0_%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D0%BE%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0.bpmn" processRef="submission:Submission" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Start_Submission</bpmn:incoming>
+      <bpmn:outgoing>Flow_Submission_FirstPrep</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:task id="FirstPrep" name="Подготовить проект к первому чтению">
+      <bpmn:documentation>Подготовка зарегистрированного проекта к рассмотрению в Государственной Думе. Этот этап не имеет отдельной детальной схемы.</bpmn:documentation>
+      <bpmn:incoming>Flow_Submission_FirstPrep</bpmn:incoming>
+      <bpmn:outgoing>Flow_FirstPrep_First</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:callActivity id="Call_Prep2" name="Подготовить проект ко второму чтению" calledElement="prep2:P">
+      <bpmn:documentation>Подробная схема — 1-2.bpmn. Комитет рассматривает поправки и готовит таблицы. Совет ГД определяет порядок рассмотрения.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <links:source href="1-2.bpmn" processRef="prep2:P" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_G1_Prep2</bpmn:incoming>
+      <bpmn:outgoing>Flow_Prep2_Merge</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Output_Amendments">
+        <bpmn:targetRef>Ref_Amendments</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Call_Prep3" name="Подготовить проект к третьему чтению" calledElement="prep3:P">
+      <bpmn:documentation>Подробная схема — 2-3.bpmn. Редакционная доработка текста и назначение третьего чтения.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <links:source href="2-3.bpmn" processRef="prep3:P" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_G2_Prep3</bpmn:incoming>
+      <bpmn:outgoing>Flow_Prep3_Third</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Output_FinalText">
+        <bpmn:targetRef>Ref_FinalText</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Call_First" name="Провести&#10;первое чтение" calledElement="detail:Process_FirstReading">
+      <bpmn:documentation>Подробная схема — Первое чтение.bpmn. Рассмотрение концепции. Доработка до принятия решения остаётся внутри этого процесса.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <links:source href="%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%B5%20%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D0%B5.bpmn" processRef="detail:Process_FirstReading" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_FirstPrep_First</bpmn:incoming>
+      <bpmn:outgoing>Flow_First_G1</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="G1" name="Проект&#10;принят?" gatewayDirection="Diverging">
+      <bpmn:documentation>EndEvent_Accept — подготовка ко второму чтению. EndEvent_Reject — завершение рассмотрения.</bpmn:documentation>
+      <bpmn:incoming>Flow_First_G1</bpmn:incoming>
+      <bpmn:outgoing>Flow_G1_Prep2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_First_Reject</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Reject1" name="Проект отклонён в I чтении">
+      <bpmn:incoming>Flow_First_Reject</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="MergeSecond" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_Prep2_Merge</bpmn:incoming>
+      <bpmn:incoming>Flow_Third_Return</bpmn:incoming>
+      <bpmn:outgoing>Flow_Merge_Second</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Call_Second" name="Провести&#10;второе чтение" calledElement="detail:Process_SecondReading">
+      <bpmn:documentation>Подробная схема — Второе чтение.bpmn. Рассмотрение поправок и голосование по проекту. Внутреннюю доработку проводит ответственный комитет.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <links:source href="%D0%92%D1%82%D0%BE%D1%80%D0%BE%D0%B5%20%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D0%B5.bpmn" processRef="detail:Process_SecondReading" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Merge_Second</bpmn:incoming>
+      <bpmn:outgoing>Flow_Second_G2</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="G2" name="Проект&#10;принят?" gatewayDirection="Diverging">
+      <bpmn:documentation>EndEvent_Accept — подготовка к третьему чтению. EndEvent_Reject — завершение рассмотрения.</bpmn:documentation>
+      <bpmn:incoming>Flow_Second_G2</bpmn:incoming>
+      <bpmn:outgoing>Flow_G2_Prep3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Second_Reject</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Reject2" name="Проект отклонён во II чтении">
+      <bpmn:incoming>Flow_Second_Reject</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:callActivity id="Call_Third" name="Провести&#10;третье чтение" calledElement="detail:Process_ThirdReading">
+      <bpmn:documentation>Подробная схема — Третье чтение.bpmn. Голосование по тексту в целом. При принятии закон направляется в Совет Федерации.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <links:source href="%D0%A2%D1%80%D0%B5%D1%82%D1%8C%D0%B5%20%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D0%B5.bpmn" processRef="detail:Process_ThirdReading" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Prep3_Third</bpmn:incoming>
+      <bpmn:outgoing>Flow_Third_G3</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Output_Law">
+        <bpmn:targetRef>Ref_Law</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="G3" name="Решение Думы?" gatewayDirection="Diverging">
+      <bpmn:documentation>EndEvent_Accept — передача в Совет Федерации. EndEvent_Return — повторное второе чтение. EndEvent_Reject — завершение рассмотрения.</bpmn:documentation>
+      <bpmn:incoming>Flow_Third_G3</bpmn:incoming>
+      <bpmn:outgoing>Flow_Third_Reject</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Third_Return</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G3_Council</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Reject3" name="Проект отклонён в III чтении">
+      <bpmn:incoming>Flow_Third_Reject</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="MergeCouncil" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_G3_Council</bpmn:incoming>
+      <bpmn:incoming>Flow_SF_Repeat</bpmn:incoming>
+      <bpmn:outgoing>Flow_Council_Prepare</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="Call_SFPrep" name="Подготовить закон к рассмотрению в Совете Федерации" calledElement="detail:Process_SF1_">
+      <bpmn:documentation>Подробная схема — ПодготовСФ.bpmn. Регистрация поступившей редакции, экспертиза и заключение ответственного комитета.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <links:source href="%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%A1%D0%A4.bpmn" processRef="detail:Process_SF1_" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Council_Prepare</bpmn:incoming>
+      <bpmn:outgoing>Flow_SFPrep_SFReview</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Output_Opinion">
+        <bpmn:targetRef>Ref_Opinion</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Call_SFReview" name="Рассмотреть закон в Совете Федерации" calledElement="detail:Process_SF2_">
+      <bpmn:documentation>Подробная схема — Рассм.bpmn. Результаты Approved, Automatic и Rejected соответствуют трём исходам на входе процесса оформления решения.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <links:source href="%D0%A0%D0%B0%D1%81%D1%81%D0%BC.bpmn" processRef="detail:Process_SF2_" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_SFPrep_SFReview</bpmn:incoming>
+      <bpmn:outgoing>Flow_SFReview_SFOutcome</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="Call_SFOutcome" name="Оформить решение СФ и при отклонении урегулировать разногласия" calledElement="detail:Process_SF3_">
+      <bpmn:documentation>Подробная схема — Однобр.bpmn. При одобрении с голосованием или без него закон передают Президенту РФ. При отклонении палаты могут согласовать новый текст, принять прежнюю редакцию либо завершить рассмотрение. SFEnd завершает только параллельную передачу позиции СФ.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <links:source href="%D0%9E%D0%B4%D0%BD%D0%BE%D0%B1%D1%80.bpmn" processRef="detail:Process_SF3_" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_SFReview_SFOutcome</bpmn:incoming>
+      <bpmn:outgoing>Flow_SFOutcome_G4</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="G4" name="Итог работы палат?" gatewayDirection="Diverging">
+      <bpmn:documentation>Delivered и OverrideEnd — передача Президенту РФ. Repeat — согласованная редакция поступает в СФ. Final и Stopped — завершение без принятия.</bpmn:documentation>
+      <bpmn:incoming>Flow_SFOutcome_G4</bpmn:incoming>
+      <bpmn:outgoing>Flow_G4_Delivered</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF_Repeat</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF_Finish</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Delivered" name="Закон направлен Президенту РФ">
+      <bpmn:incoming>Flow_G4_Delivered</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="G5" name="Закон снят с рассмотрения?" gatewayDirection="Diverging">
+      <bpmn:documentation>Stopped — рассмотрение прекращено. Final — закон окончательно отклонён.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF_Finish</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF_Stop</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF_Reject</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Stopped" name="Рассмотрение прекращено">
+      <bpmn:incoming>Flow_SF_Stop</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="RejectSF" name="Закон окончательно отклонён">
+      <bpmn:incoming>Flow_SF_Reject</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:dataObject id="Data_Amendments" />
+    <bpmn:dataObjectReference id="Ref_Amendments" name="Таблицы поправок" dataObjectRef="Data_Amendments" />
+    <bpmn:dataObject id="Data_FinalText" />
+    <bpmn:dataObjectReference id="Ref_FinalText" name="Текст к III чтению" dataObjectRef="Data_FinalText" />
+    <bpmn:dataObject id="Data_Law" />
+    <bpmn:dataObjectReference id="Ref_Law" name="Принятый закон" dataObjectRef="Data_Law" />
+    <bpmn:dataObject id="Data_Opinion" />
+    <bpmn:dataObjectReference id="Ref_Opinion" name="Заключение комитета СФ" dataObjectRef="Data_Opinion" />
+    <bpmn:sequenceFlow id="Flow_Start_Submission" sourceRef="Start" targetRef="Call_Submission" />
+    <bpmn:sequenceFlow id="Flow_Submission_FirstPrep" sourceRef="Call_Submission" targetRef="FirstPrep" />
+    <bpmn:sequenceFlow id="Flow_FirstPrep_First" sourceRef="FirstPrep" targetRef="Call_First" />
+    <bpmn:sequenceFlow id="Flow_First_G1" sourceRef="Call_First" targetRef="G1" />
+    <bpmn:sequenceFlow id="Flow_G1_Prep2" sourceRef="G1" targetRef="Call_Prep2" name="Да">
+      <bpmn:conditionExpression>«Принят в 1 чтении»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_First_Reject" sourceRef="G1" targetRef="Reject1" name="Нет">
+      <bpmn:conditionExpression>«Отклонён: процесс завершён»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Prep2_Merge" sourceRef="Call_Prep2" targetRef="MergeSecond" />
+    <bpmn:sequenceFlow id="Flow_Merge_Second" sourceRef="MergeSecond" targetRef="Call_Second" />
+    <bpmn:sequenceFlow id="Flow_Second_G2" sourceRef="Call_Second" targetRef="G2" />
+    <bpmn:sequenceFlow id="Flow_G2_Prep3" sourceRef="G2" targetRef="Call_Prep3" name="Да">
+      <bpmn:conditionExpression>«Принят во 2 чтении»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Second_Reject" sourceRef="G2" targetRef="Reject2" name="Нет">
+      <bpmn:conditionExpression>«Отклонён: процесс завершён»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Prep3_Third" sourceRef="Call_Prep3" targetRef="Call_Third" />
+    <bpmn:sequenceFlow id="Flow_Third_G3" sourceRef="Call_Third" targetRef="G3" />
+    <bpmn:sequenceFlow id="Flow_Third_Reject" sourceRef="G3" targetRef="Reject3" name="Отклонить">
+      <bpmn:conditionExpression>«Отклонён: процесс завершён»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Third_Return" sourceRef="G3" targetRef="MergeSecond" name="Вернуть ко II чтению">
+      <bpmn:conditionExpression>«Возвращён на предыдущую стадию (второе чтение)»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_G3_Council" sourceRef="G3" targetRef="MergeCouncil" name="Принять закон">
+      <bpmn:conditionExpression>«Законопроект направлен в Совет Федерации»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Council_Prepare" sourceRef="MergeCouncil" targetRef="Call_SFPrep" />
+    <bpmn:sequenceFlow id="Flow_SFPrep_SFReview" sourceRef="Call_SFPrep" targetRef="Call_SFReview" />
+    <bpmn:sequenceFlow id="Flow_SFReview_SFOutcome" sourceRef="Call_SFReview" targetRef="Call_SFOutcome" />
+    <bpmn:sequenceFlow id="Flow_SFOutcome_G4" sourceRef="Call_SFOutcome" targetRef="G4" />
+    <bpmn:sequenceFlow id="Flow_G4_Delivered" sourceRef="G4" targetRef="Delivered" name="Закон одобрен или возражения СФ преодолены">
+      <bpmn:conditionExpression>«У Президента РФ» или «Закон направлен Президенту РФ»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_SF_Repeat" sourceRef="G4" targetRef="MergeCouncil" name="ГД приняла согласованную редакцию">
+      <bpmn:conditionExpression>«Повторное рассмотрение в СФ»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_SF_Finish" sourceRef="G4" targetRef="G5" name="Закон не принят">
+      <bpmn:conditionExpression>«Рассмотрение прекращено» или «Закон окончательно отклонён»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_SF_Stop" sourceRef="G5" targetRef="Stopped" name="Да">
+      <bpmn:conditionExpression>«Рассмотрение прекращено»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_SF_Reject" sourceRef="G5" targetRef="RejectSF" name="Нет">
+      <bpmn:conditionExpression>«Закон окончательно отклонён»</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:textAnnotation id="Note_Council">
+      <bpmn:text>Совет Федерации может одобрить или отклонить закон. В предусмотренных случаях закон считается одобренным без голосования.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="CouncilNote" sourceRef="Call_SFReview" targetRef="Note_Council" associationDirection="None" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Overview" name="Прохождение проекта федерального закона">
+    <bpmndi:BPMNPlane id="Plane_Overview" bpmnElement="Collaboration_Overview">
+      <bpmndi:BPMNShape id="Participant_Overview_di" bpmnElement="Participant_Overview" isHorizontal="true">
+        <dc:Bounds x="60" y="60" width="2830" height="1090" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Preparation_di" bpmnElement="Lane_Preparation" isHorizontal="true">
+        <dc:Bounds x="90" y="60" width="2800" height="206" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Duma_di" bpmnElement="Lane_Duma" isHorizontal="true">
+        <dc:Bounds x="90" y="266" width="2800" height="324" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Council_di" bpmnElement="Lane_Council" isHorizontal="true">
+        <dc:Bounds x="90" y="590" width="2800" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Chambers_di" bpmnElement="Lane_Chambers" isHorizontal="true">
+        <dc:Bounds x="90" y="790" width="2800" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="167" y="141" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="140" y="192" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Submission_di" bpmnElement="Call_Submission" isExpanded="false">
+        <dc:Bounds x="245" y="115" width="160" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="FirstPrep_di" bpmnElement="FirstPrep">
+        <dc:Bounds x="457" y="119" width="156" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Prep2_di" bpmnElement="Call_Prep2" isExpanded="false">
+        <dc:Bounds x="804" y="115" width="152" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Prep3_di" bpmnElement="Call_Prep3" isExpanded="false">
+        <dc:Bounds x="1154" y="115" width="152" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_First_di" bpmnElement="Call_First" isExpanded="false">
+        <dc:Bounds x="459" y="354" width="152" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true">
+        <dc:Bounds x="665" y="373" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="711" y="385" width="75" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reject1_di" bpmnElement="Reject1">
+        <dc:Bounds x="672" y="459" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="645" y="499" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MergeSecond_di" bpmnElement="MergeSecond" isMarkerVisible="true">
+        <dc:Bounds x="855" y="284" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Second_di" bpmnElement="Call_Second" isExpanded="false">
+        <dc:Bounds x="804" y="354" width="152" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G2_di" bpmnElement="G2" isMarkerVisible="true">
+        <dc:Bounds x="1015" y="373" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1061" y="385" width="75" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reject2_di" bpmnElement="Reject2">
+        <dc:Bounds x="1022" y="459" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="995" y="499" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_Third_di" bpmnElement="Call_Third" isExpanded="false">
+        <dc:Bounds x="1154" y="354" width="152" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G3_di" bpmnElement="G3" isMarkerVisible="true">
+        <dc:Bounds x="1355" y="373" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1283" y="451" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reject3_di" bpmnElement="Reject3">
+        <dc:Bounds x="1362" y="283" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1409" y="283" width="92" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MergeCouncil_di" bpmnElement="MergeCouncil" isMarkerVisible="true">
+        <dc:Bounds x="1495" y="664" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_SFPrep_di" bpmnElement="Call_SFPrep" isExpanded="false">
+        <dc:Bounds x="1622" y="645" width="176" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_SFReview_di" bpmnElement="Call_SFReview" isExpanded="false">
+        <dc:Bounds x="1955" y="645" width="170" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Call_SFOutcome_di" bpmnElement="Call_SFOutcome" isExpanded="false">
+        <dc:Bounds x="1935" y="878" width="210" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G4_di" bpmnElement="G4" isMarkerVisible="true">
+        <dc:Bounds x="2255" y="897" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2177" y="871" width="88" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Delivered_di" bpmnElement="Delivered">
+        <dc:Bounds x="2772" y="904" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2745" y="949" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G5_di" bpmnElement="G5" isMarkerVisible="true">
+        <dc:Bounds x="2505" y="1015" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2485" y="973" width="90" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stopped_di" bpmnElement="Stopped">
+        <dc:Bounds x="2772" y="1022" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2745" y="1070" width="90" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RejectSF_di" bpmnElement="RejectSF">
+        <dc:Bounds x="2512" y="1084" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2563" y="1082" width="94" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ref_Amendments_di" bpmnElement="Ref_Amendments">
+        <dc:Bounds x="969" y="107" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="947" y="168" width="80" height="26" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Output_Amendments_di" bpmnElement="Output_Amendments">
+        <di:waypoint x="956" y="132" />
+        <di:waypoint x="969" y="132" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Ref_FinalText_di" bpmnElement="Ref_FinalText">
+        <dc:Bounds x="1357" y="122" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1330" y="177" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Output_FinalText_di" bpmnElement="Output_FinalText">
+        <di:waypoint x="1306" y="147" />
+        <di:waypoint x="1357" y="147" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Ref_Law_di" bpmnElement="Ref_Law">
+        <dc:Bounds x="1212" y="468" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1186" y="527" width="89" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Output_Law_di" bpmnElement="Output_Law">
+        <di:waypoint x="1230" y="442" />
+        <di:waypoint x="1230" y="468" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Ref_Opinion_di" bpmnElement="Ref_Opinion">
+        <dc:Bounds x="1852" y="605" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1890" y="618" width="90" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Output_Opinion_di" bpmnElement="Output_Opinion">
+        <di:waypoint x="1750" y="645" />
+        <di:waypoint x="1750" y="630" />
+        <di:waypoint x="1852" y="630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Start_Submission_di" bpmnElement="Flow_Start_Submission">
+        <di:waypoint x="203" y="159" />
+        <di:waypoint x="245" y="159" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Submission_FirstPrep_di" bpmnElement="Flow_Submission_FirstPrep">
+        <di:waypoint x="405" y="159" />
+        <di:waypoint x="457" y="159" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FirstPrep_First_di" bpmnElement="Flow_FirstPrep_First">
+        <di:waypoint x="535" y="199" />
+        <di:waypoint x="535" y="354" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_First_G1_di" bpmnElement="Flow_First_G1">
+        <di:waypoint x="611" y="398" />
+        <di:waypoint x="665" y="398" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G1_Prep2_di" bpmnElement="Flow_G1_Prep2">
+        <di:waypoint x="690" y="373" />
+        <di:waypoint x="690" y="159" />
+        <di:waypoint x="804" y="159" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="699" y="296" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_First_Reject_di" bpmnElement="Flow_First_Reject">
+        <di:waypoint x="690" y="423" />
+        <di:waypoint x="690" y="459" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="699" y="434" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Prep2_Merge_di" bpmnElement="Flow_Prep2_Merge">
+        <di:waypoint x="880" y="203" />
+        <di:waypoint x="880" y="284" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Merge_Second_di" bpmnElement="Flow_Merge_Second">
+        <di:waypoint x="880" y="334" />
+        <di:waypoint x="880" y="354" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Second_G2_di" bpmnElement="Flow_Second_G2">
+        <di:waypoint x="956" y="398" />
+        <di:waypoint x="1015" y="398" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G2_Prep3_di" bpmnElement="Flow_G2_Prep3">
+        <di:waypoint x="1040" y="373" />
+        <di:waypoint x="1040" y="159" />
+        <di:waypoint x="1154" y="159" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1049" y="296" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Second_Reject_di" bpmnElement="Flow_Second_Reject">
+        <di:waypoint x="1040" y="423" />
+        <di:waypoint x="1040" y="459" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1049" y="434" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Prep3_Third_di" bpmnElement="Flow_Prep3_Third">
+        <di:waypoint x="1230" y="203" />
+        <di:waypoint x="1230" y="354" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Third_G3_di" bpmnElement="Flow_Third_G3">
+        <di:waypoint x="1306" y="398" />
+        <di:waypoint x="1355" y="398" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Third_Reject_di" bpmnElement="Flow_Third_Reject">
+        <di:waypoint x="1380" y="373" />
+        <di:waypoint x="1380" y="319" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1298" y="330" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Third_Return_di" bpmnElement="Flow_Third_Return">
+        <di:waypoint x="1380" y="423" />
+        <di:waypoint x="1380" y="555" />
+        <di:waypoint x="790" y="555" />
+        <di:waypoint x="790" y="309" />
+        <di:waypoint x="855" y="309" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="865" y="518" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G3_Council_di" bpmnElement="Flow_G3_Council">
+        <di:waypoint x="1405" y="398" />
+        <di:waypoint x="1520" y="398" />
+        <di:waypoint x="1520" y="664" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1419" y="372" width="86" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Council_Prepare_di" bpmnElement="Flow_Council_Prepare">
+        <di:waypoint x="1545" y="689" />
+        <di:waypoint x="1622" y="689" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SFPrep_SFReview_di" bpmnElement="Flow_SFPrep_SFReview">
+        <di:waypoint x="1798" y="689" />
+        <di:waypoint x="1955" y="689" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SFReview_SFOutcome_di" bpmnElement="Flow_SFReview_SFOutcome">
+        <di:waypoint x="2040" y="733" />
+        <di:waypoint x="2040" y="878" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SFOutcome_G4_di" bpmnElement="Flow_SFOutcome_G4">
+        <di:waypoint x="2145" y="922" />
+        <di:waypoint x="2255" y="922" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G4_Delivered_di" bpmnElement="Flow_G4_Delivered">
+        <di:waypoint x="2305" y="922" />
+        <di:waypoint x="2772" y="922" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2504" y="859" width="92" height="55" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF_Repeat_di" bpmnElement="Flow_SF_Repeat">
+        <di:waypoint x="2268" y="935" />
+        <di:waypoint x="2268" y="1070" />
+        <di:waypoint x="1520" y="1070" />
+        <di:waypoint x="1520" y="714" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1855" y="1017" width="90" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF_Finish_di" bpmnElement="Flow_SF_Finish">
+        <di:waypoint x="2292" y="935" />
+        <di:waypoint x="2292" y="1040" />
+        <di:waypoint x="2505" y="1040" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2350" y="1014" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF_Stop_di" bpmnElement="Flow_SF_Stop">
+        <di:waypoint x="2555" y="1040" />
+        <di:waypoint x="2772" y="1040" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2661" y="1014" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF_Reject_di" bpmnElement="Flow_SF_Reject">
+        <di:waypoint x="2530" y="1065" />
+        <di:waypoint x="2530" y="1084" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2488" y="1067" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note_Council_di" bpmnElement="Note_Council">
+        <dc:Bounds x="2200" y="708" width="294" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="CouncilNote_di" bpmnElement="CouncilNote">
+        <di:waypoint x="2125" y="716" />
+        <di:waypoint x="2165" y="716" />
+        <di:waypoint x="2165" y="742" />
+        <di:waypoint x="2200" y="742" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

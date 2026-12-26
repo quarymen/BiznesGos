@@ -1,0 +1,1292 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_SF3_" targetNamespace="http://example.com/bpmn">
+  <bpmn:collaboration id="Collaboration_SF3_">
+    <bpmn:participant id="Participant_SF3_" name="Одобрение федерального закона и действия палат после его отклонения" processRef="Process_SF3_" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_SF3_" name="Одобрение федерального закона и действия палат после его отклонения" isExecutable="false">
+    <bpmn:documentation>Для обычных федеральных законов. Результат заседания СФ и одобрение без рассмотрения показаны раздельно. Два пути принятия закона Госдумой после отклонения различаются по порогу голосов и адресату. Действия Президента после получения закона за пределами схемы.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_SF3_">
+      <bpmn:lane id="Lane_SF3_0" name="Президент Российской Федерации">
+        <bpmn:flowNodeRef>ToPresident</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Receive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Delivered</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_1" name="Председатель СФ">
+        <bpmn:flowNodeRef>NoVote</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SendLaw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Return</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_2" name="Совет Федерации (палата)">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Outcome</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Approval</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Rejection</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ElectSF</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SFProtocol</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SFResponse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SFPost</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SFEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_3" name="Совет Государственной Думы">
+        <bpmn:flowNodeRef>Referral</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_4" name="Ответственный комитет ГД">
+        <bpmn:flowNodeRef>Study</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Ask</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Consent</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Propose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Without</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Expire</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Report</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fallback</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Options</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Choice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Old</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_5" name="Депутаты Государственной Думы">
+        <bpmn:flowNodeRef>ElectGD</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Create</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Extended</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TakeOff</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Withdraw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Stopped</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NewVote</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Majority</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NewAct</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Prior</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Vote</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Override</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Refuse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Final</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Adopt</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_6" name="Председатель Госдумы">
+        <bpmn:flowNodeRef>Put</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_7" name="Согласительная комиссия">
+        <bpmn:flowNodeRef>Form</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Guests</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Term</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Break</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Inform</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Draft</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Back</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Repeat</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_8" name="Депутация Госдумы в комиссии">
+        <bpmn:flowNodeRef>SplitVotes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>VoteGD</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>JoinVotes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Consensus</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_9" name="Депутация СФ в комиссии">
+        <bpmn:flowNodeRef>VoteSF</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_10" name="Сопредседатели от обеих палат">
+        <bpmn:flowNodeRef>Sign</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_11" name="Сопредседатель комиссии от Госдумы">
+        <bpmn:flowNodeRef>Extend</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SendReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubmitGD</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_12" name="Полномочные представители Президента РФ и Правительства РФ">
+        <bpmn:flowNodeRef>Advisory</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_13" name="Правовое управление Аппарата ГД">
+        <bpmn:flowNodeRef>Review</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SF3_14" name="Председатель Госдумы">
+        <bpmn:flowNodeRef>SendGD</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>OverrideEnd</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Результат рассмотрения">
+      <bpmn:documentation>Регламент СФ, ст. 107–110.</bpmn:documentation>
+      <bpmn:outgoing>Flow_SF3_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Outcome" name="Решение СФ">
+      <bpmn:documentation>Регламент СФ, ст. 107–110.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_0</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="NoVote" name="Направление закона Президенту по истечении 14 дней и уведомление Госдумы">
+      <bpmn:documentation>Регламент СФ, ст. 108 и ст. 110, ч. 2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Approval" name="Оформление постановления СФ об одобрении закона">
+      <bpmn:documentation>Регламент СФ, ст. 107, ч. 4 и ст. 110, ч. 1.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_3</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Output_Approval">
+        <bpmn:targetRef>DOR_Approval</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="SendLaw" name="В течение 5 дней направить закон и постановление Президенту, а постановление также в ГД">
+      <bpmn:documentation>Регламент СФ, ст. 107, ч. 4 и ст. 110, ч. 1.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="ToPresident">
+      <bpmn:documentation>Конституция РФ, ст. 107, ч. 1. Регламент СФ, ст. 110.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_4</bpmn:incoming>
+      <bpmn:incoming>Flow_SF3_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Receive" name="Получение закона для подписания и обнародования">
+      <bpmn:documentation>Конституция РФ, ст. 107, ч. 1. Регламент СФ, ст. 110.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Delivered" name="У Президента РФ">
+      <bpmn:documentation>Конституция РФ, ст. 107, ч. 1. Регламент СФ, ст. 110.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Rejection" name="Постановление об отклонении и при необходимости предложение о комиссии">
+      <bpmn:documentation>Регламент СФ, ст. 107, ч. 8 и ст. 109, ч. 1–2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Return" name="Направление закона и постановления об отклонении в Госдуму в течение 5 дней">
+      <bpmn:documentation>Регламент СФ, ст. 107, ч. 8 и ст. 109, ч. 1–2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Referral" name="Передача закона ответственному комитету Госдумы">
+      <bpmn:documentation>Регламент ГД, ст. 127.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Study" name="Изучение возражений СФ и подготовка рекомендаций">
+      <bpmn:documentation>Регламент ГД, ст. 127.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Ask" name="При отсутствии инициативы СФ возможен запрос его предварительного согласия">
+      <bpmn:documentation>Регламент ГД, ст. 128.1, ч. 1–3. Регламент СФ, ст. 111, ч. 2–3, 6. Обратиться вправе ответственный комитет. Инициативу Госдумы о создании комиссии Совет Федерации рассматривает на ближайшем заседании. При отказе СФ прежнее отклонение закона сохраняется.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Consent" name="Есть инициатива или согласие СФ?">
+      <bpmn:documentation>Регламент ГД, ст. 128.1, ч. 1–3. Регламент СФ, ст. 111, ч. 2–3, 6.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_14</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_15</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Propose" name="Внесение проекта о создании комиссии со сроком работы депутатов и доклад комитета">
+      <bpmn:documentation>Регламент ГД, ст. 127.1, 128.1, ч. 2 и ст. 129, ч. 1–2, 5.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="ElectGD" name="Голосование о создании комиссии, избрании депутатов и сопредседателя от ГД">
+      <bpmn:documentation>Регламент ГД, ст. 127.1, 128.1, ч. 2 и ст. 129, ч. 1–2, 5. Постановление направляют в СФ. При приглашении представителей Президента и Правительства постановление направляют также им.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Create" name="Большинство всех депутатов за?">
+      <bpmn:documentation>Регламент ГД, ст. 127.1, 128.1, ч. 2 и ст. 129, ч. 1–2, 5.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_18</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Without">
+      <bpmn:documentation>Регламент ГД, ст. 127, 127.1, 128.1, ч. 3, ст. 129, ч. 5 и ст. 130, ч. 5–6.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_15</bpmn:incoming>
+      <bpmn:incoming>Flow_SF3_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_44</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="ElectSF" name="Решение большинства всех сенаторов о комиссии. Избрание не менее трёх сенаторов, включая сопредседателя">
+      <bpmn:documentation>Регламент СФ, ст. 111, ч. 2–5 и ст. 112, ч. 1, 4. При инициативе ГД её рассматривают на ближайшем заседании СФ. При инициативе СФ его решение может предшествовать решению Госдумы. Здесь показано наличие решений обеих палат, а не обязательная очередность.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_20</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Notify" name="Постановление об избрании депутации СФ направлено в Госдуму в течение 5 дней">
+      <bpmn:documentation>Регламент СФ, ст. 111, ч. 2–5 и ст. 112, ч. 1, 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_20</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_21</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Form" name="Формирование комиссии из двух равноправных депутаций и разбор каждого возражения СФ">
+      <bpmn:documentation>Регламент СФ, ст. 111, ч. 5 и ст. 114, ч. 1. Регламент ГД, ст. 130, ч. 1.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_21</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_22</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Guests" name="Приглашённые представители участвуют?">
+      <bpmn:documentation>Регламент ГД, ст. 129, ч. 1 и ст. 130, ч. 3.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_22</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_23</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_24</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Advisory" name="Изложение позиций с совещательным голосом. Мнения вносят в протокол">
+      <bpmn:documentation>Регламент ГД, ст. 129, ч. 1 и ст. 130, ч. 3.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_23</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_25</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Join">
+      <bpmn:documentation>Регламент ГД, ст. 129, ч. 1 и ст. 130, ч. 3.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_24</bpmn:incoming>
+      <bpmn:incoming>Flow_SF3_25</bpmn:incoming>
+      <bpmn:incoming>Flow_SF3_30</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_26</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Term" name="Срок истёк, а работа не окончена?">
+      <bpmn:documentation>Регламент ГД, ст. 130, ч. 6.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_26</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_27</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_31</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Extend" name="По решению комиссии возможно внесение проекта о продлении участия депутатов">
+      <bpmn:documentation>Регламент ГД, ст. 130, ч. 6.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_27</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_28</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Extended" name="ГД продлила срок?">
+      <bpmn:documentation>Регламент ГД, ст. 130, ч. 6. Если проект не внесён или не принят, работа комиссии прекращается. Комитет предлагает отменить постановление о создании комиссии и выбрать снятие либо прежнюю редакцию.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_28</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_29</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_30</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Expire" name="При отсутствии продления внести проект об отмене решения о создании комиссии">
+      <bpmn:documentation>Регламент ГД, ст. 130, ч. 6.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_29</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_45</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="SplitVotes">
+      <bpmn:documentation>Регламент СФ, ст. 114, ч. 2–3. Регламент ГД, ст. 130, ч. 2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_31</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_32</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_33</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="VoteGD" name="Голосование по каждому пункту. Нужны голоса большинства всей депутации">
+      <bpmn:documentation>Регламент СФ, ст. 114, ч. 2–3. Регламент ГД, ст. 130, ч. 2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_32</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_34</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="VoteSF" name="Открытое голосование по каждому пункту. Нужны голоса большинства всей депутации">
+      <bpmn:documentation>Регламент СФ, ст. 114, ч. 2–3. Регламент ГД, ст. 130, ч. 2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_33</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_35</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="JoinVotes">
+      <bpmn:documentation>Регламент СФ, ст. 114, ч. 2–3. Регламент ГД, ст. 130, ч. 2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_34</bpmn:incoming>
+      <bpmn:incoming>Flow_SF3_35</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_36</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="Consensus" name="Каждый пункт поддержали обе депутации?">
+      <bpmn:documentation>Регламент СФ, ст. 114, ч. 2–3. Регламент ГД, ст. 130, ч. 2. Для каждого предложения необходимо большинство от полного состава каждой депутации. Голоса палат не суммируются.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_36</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_37</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_55</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Break" name="Прекращение работы состава комиссии и фиксация причин в протоколе для обеих палат">
+      <bpmn:documentation>Регламент СФ, ст. 114, ч. 4 и ст. 115, ч. 2. Регламент ГД, ст. 130, ч. 5. Оба сопредседателя подписывают решение о прекращении работы для ответственного комитета ГД. Сопоставительная таблица отражает изменения. В каждую палату поступает экземпляр протокола.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_37</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_38</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Inform">
+      <bpmn:documentation>Регламент СФ, ст. 114, ч. 4 и ст. 115, ч. 2. Регламент ГД, ст. 130, ч. 5.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_38</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_39</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_40</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="SFProtocol" name="Рассмотрение протокола на ближайшем заседании СФ">
+      <bpmn:documentation>Регламент СФ, ст. 115, ч. 2–4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_40</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_41</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SFResponse" name="Изменение предложений или состава депутации либо отказ СФ от дальнейшего участия">
+      <bpmn:documentation>Регламент СФ, ст. 115, ч. 2–4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_41</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_42</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SFPost" name="Постановление СФ направлено в Госдуму в течение 5 дней">
+      <bpmn:documentation>Регламент СФ, ст. 115, ч. 2–4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_42</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_43</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="SFEnd" name="Позиция передана ГД">
+      <bpmn:documentation>Регламент СФ, ст. 115, ч. 2–4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_43</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Report" name="Доклад Госдуме о неустранённых разногласиях">
+      <bpmn:documentation>Регламент ГД, ст. 130, ч. 5.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_39</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_46</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Fallback">
+      <bpmn:documentation>Регламент ГД, ст. 127, 127.1, 128.1, ч. 3, ст. 129, ч. 5 и ст. 130, ч. 5–6.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_44</bpmn:incoming>
+      <bpmn:incoming>Flow_SF3_45</bpmn:incoming>
+      <bpmn:incoming>Flow_SF3_46</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_47</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Options" name="Внесение проекта постановления и доклад о снятии закона либо прежней редакции">
+      <bpmn:documentation>Регламент ГД, ст. 127, 127.1, 128.1, ч. 3, ст. 129, ч. 5 и ст. 130, ч. 5–6. При решении палаты обсудить вопрос выступают представители фракций. Заключительное слово получает представитель ответственного комитета.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_47</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_48</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Choice" name="Предложение комитета?">
+      <bpmn:documentation>Регламент ГД, ст. 127, 127.1, 128.1, ч. 3, ст. 129, ч. 5 и ст. 130, ч. 5–6.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_48</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_49</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_52</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="TakeOff" name="Голосование о снятии закона с дальнейшего рассмотрения">
+      <bpmn:documentation>Регламент ГД, ст. 128, ч. 1–2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_49</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_50</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Withdraw" name="Большинство всех депутатов за снятие?">
+      <bpmn:documentation>Регламент ГД, ст. 128, ч. 1–2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_50</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_51</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_53</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Stopped" name="Рассмотрение прекращено">
+      <bpmn:documentation>Регламент ГД, ст. 128, ч. 1–2.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_51</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Old">
+      <bpmn:documentation>Конституция РФ, ст. 105, ч. 5. Регламент ГД, ст. 127, п. «в», ст. 128, ч. 2 и ст. 131, ч. 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_52</bpmn:incoming>
+      <bpmn:incoming>Flow_SF3_53</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_54</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Draft" name="Подготовка согласованной редакции, протокола и сопоставительной таблицы">
+      <bpmn:documentation>Регламент СФ, ст. 112, ч. 6 и ст. 114, ч. 4. Регламент ГД, ст. 130, ч. 3–4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_55</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_56</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Output_Draft">
+        <bpmn:targetRef>DOR_Draft</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="SendReview" name="Передача текста в Правовое управление до подписания итоговых документов">
+      <bpmn:documentation>Регламент СФ, ст. 112, ч. 6 и ст. 114, ч. 4. Регламент ГД, ст. 130, ч. 3–4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_56</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_57</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Review" name="Правовая и лингвистическая экспертизы текста">
+      <bpmn:documentation>Регламент СФ, ст. 112, ч. 6 и ст. 114, ч. 4. Регламент ГД, ст. 130, ч. 3–4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_57</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_58</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Sign" name="Визирование закона и подписание протокола и таблицы обоими сопредседателями">
+      <bpmn:documentation>Регламент СФ, ст. 112, ч. 6 и ст. 114, ч. 4. Регламент ГД, ст. 130, ч. 3–4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_58</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_59</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SubmitGD" name="Внесение текста, протокола, таблицы и правового заключения в ГД. Доклад палате">
+      <bpmn:documentation>Регламент ГД, ст. 130, ч. 4 и ст. 131, ч. 1–2, 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_59</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_60</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="NewVote" name="Голосование по согласованной редакции">
+      <bpmn:documentation>Регламент ГД, ст. 130, ч. 4 и ст. 131, ч. 1–2, 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_60</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_61</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Majority" name="Большинство всех депутатов за?">
+      <bpmn:documentation>Регламент ГД, ст. 130, ч. 4 и ст. 131, ч. 1–2, 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_61</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_62</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_65</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="NewAct" name="Постановление ГД о принятии согласованной редакции">
+      <bpmn:documentation>Регламент ГД, ст. 130, ч. 4 и ст. 131, ч. 1–2, 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_62</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_63</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Back" name="Оформление с Аппаратом ГД и передача закона с материалами в СФ в течение 5 дней">
+      <bpmn:documentation>Регламент ГД, ст. 131, ч. 3. Регламент СФ, ст. 103 и ст. 111, ч. 5.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_63</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_64</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Repeat" name="Повторное рассмотрение в СФ">
+      <bpmn:documentation>Регламент ГД, ст. 131, ч. 3. Регламент СФ, ст. 103 и ст. 111, ч. 5.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_64</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Prior">
+      <bpmn:documentation>Конституция РФ, ст. 105, ч. 5. Регламент ГД, ст. 127, п. «в», ст. 128, ч. 2 и ст. 131, ч. 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_54</bpmn:incoming>
+      <bpmn:incoming>Flow_SF3_65</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_66</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Put" name="Постановка на голосование прежней редакции Госдумы">
+      <bpmn:documentation>Конституция РФ, ст. 105, ч. 5. Регламент ГД, ст. 127, п. «в», ст. 128, ч. 2 и ст. 131, ч. 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_66</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_67</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Vote" name="Повторное голосование за прежнюю редакцию закона">
+      <bpmn:documentation>Конституция РФ, ст. 105, ч. 5. Регламент ГД, ст. 127, п. «в», ст. 128, ч. 2 и ст. 131, ч. 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_67</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_68</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Output_Vote">
+        <bpmn:targetRef>DOR_Vote</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Override" name="Не менее 2/3 всех депутатов за?">
+      <bpmn:documentation>Конституция РФ, ст. 105, ч. 5. Регламент ГД, ст. 127, п. «в», ст. 128, ч. 2 и ст. 131, ч. 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_68</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_69</bpmn:outgoing>
+      <bpmn:outgoing>Flow_SF3_71</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Refuse" name="Оформление постановления об отклонении закона">
+      <bpmn:documentation>Регламент ГД, ст. 132, ч. 3.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_69</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_70</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Output_Refuse">
+        <bpmn:targetRef>DOR_Refuse</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="Final" name="Закон окончательно отклонён">
+      <bpmn:documentation>Регламент ГД, ст. 132, ч. 3.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_70</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Adopt" name="Принятие закона в прежней редакции и оформление постановления ГД">
+      <bpmn:documentation>Конституция РФ, ст. 105, ч. 5. Регламент ГД, ст. 127, п. «в», ст. 128, ч. 2 и ст. 131, ч. 4.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_71</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_72</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="SendGD" name="Направление закона Президенту в течение 5 дней и уведомление Председателя СФ">
+      <bpmn:documentation>Регламент ГД, ст. 132, ч. 2. Конституция РФ, ст. 107, ч. 1.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_72</bpmn:incoming>
+      <bpmn:outgoing>Flow_SF3_73</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="OverrideEnd" name="Закон направлен Президенту РФ">
+      <bpmn:documentation>Регламент ГД, ст. 132, ч. 2. Конституция РФ, ст. 107, ч. 1.</bpmn:documentation>
+      <bpmn:incoming>Flow_SF3_73</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_SF3_0" sourceRef="Start" targetRef="Outcome" />
+    <bpmn:sequenceFlow id="Flow_SF3_1" sourceRef="Outcome" targetRef="NoVote" name="Без голосования" />
+    <bpmn:sequenceFlow id="Flow_SF3_2" sourceRef="Outcome" targetRef="Approval" name="Одобрен" />
+    <bpmn:sequenceFlow id="Flow_SF3_3" sourceRef="Approval" targetRef="SendLaw" />
+    <bpmn:sequenceFlow id="Flow_SF3_4" sourceRef="NoVote" targetRef="ToPresident" />
+    <bpmn:sequenceFlow id="Flow_SF3_5" sourceRef="SendLaw" targetRef="ToPresident" />
+    <bpmn:sequenceFlow id="Flow_SF3_6" sourceRef="ToPresident" targetRef="Receive" />
+    <bpmn:sequenceFlow id="Flow_SF3_7" sourceRef="Receive" targetRef="Delivered" />
+    <bpmn:sequenceFlow id="Flow_SF3_8" sourceRef="Outcome" targetRef="Rejection" name="Отклонён" />
+    <bpmn:sequenceFlow id="Flow_SF3_9" sourceRef="Rejection" targetRef="Return" />
+    <bpmn:sequenceFlow id="Flow_SF3_10" sourceRef="Return" targetRef="Referral" />
+    <bpmn:sequenceFlow id="Flow_SF3_11" sourceRef="Referral" targetRef="Study" />
+    <bpmn:sequenceFlow id="Flow_SF3_12" sourceRef="Study" targetRef="Ask" />
+    <bpmn:sequenceFlow id="Flow_SF3_13" sourceRef="Ask" targetRef="Consent" />
+    <bpmn:sequenceFlow id="Flow_SF3_14" sourceRef="Consent" targetRef="Propose" name="Да" />
+    <bpmn:sequenceFlow id="Flow_SF3_15" sourceRef="Consent" targetRef="Without" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_SF3_16" sourceRef="Propose" targetRef="ElectGD" />
+    <bpmn:sequenceFlow id="Flow_SF3_17" sourceRef="ElectGD" targetRef="Create" />
+    <bpmn:sequenceFlow id="Flow_SF3_18" sourceRef="Create" targetRef="Without" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_SF3_19" sourceRef="Create" targetRef="ElectSF" name="Да" />
+    <bpmn:sequenceFlow id="Flow_SF3_20" sourceRef="ElectSF" targetRef="Notify" />
+    <bpmn:sequenceFlow id="Flow_SF3_21" sourceRef="Notify" targetRef="Form" />
+    <bpmn:sequenceFlow id="Flow_SF3_22" sourceRef="Form" targetRef="Guests" />
+    <bpmn:sequenceFlow id="Flow_SF3_23" sourceRef="Guests" targetRef="Advisory" name="Да" />
+    <bpmn:sequenceFlow id="Flow_SF3_24" sourceRef="Guests" targetRef="Join" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_SF3_25" sourceRef="Advisory" targetRef="Join" />
+    <bpmn:sequenceFlow id="Flow_SF3_26" sourceRef="Join" targetRef="Term" />
+    <bpmn:sequenceFlow id="Flow_SF3_27" sourceRef="Term" targetRef="Extend" name="Да" />
+    <bpmn:sequenceFlow id="Flow_SF3_28" sourceRef="Extend" targetRef="Extended" />
+    <bpmn:sequenceFlow id="Flow_SF3_29" sourceRef="Extended" targetRef="Expire" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_SF3_30" sourceRef="Extended" targetRef="Join" name="Да" />
+    <bpmn:sequenceFlow id="Flow_SF3_31" sourceRef="Term" targetRef="SplitVotes" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_SF3_32" sourceRef="SplitVotes" targetRef="VoteGD" />
+    <bpmn:sequenceFlow id="Flow_SF3_33" sourceRef="SplitVotes" targetRef="VoteSF" />
+    <bpmn:sequenceFlow id="Flow_SF3_34" sourceRef="VoteGD" targetRef="JoinVotes" />
+    <bpmn:sequenceFlow id="Flow_SF3_35" sourceRef="VoteSF" targetRef="JoinVotes" />
+    <bpmn:sequenceFlow id="Flow_SF3_36" sourceRef="JoinVotes" targetRef="Consensus" />
+    <bpmn:sequenceFlow id="Flow_SF3_37" sourceRef="Consensus" targetRef="Break" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_SF3_38" sourceRef="Break" targetRef="Inform" />
+    <bpmn:sequenceFlow id="Flow_SF3_39" sourceRef="Inform" targetRef="Report" />
+    <bpmn:sequenceFlow id="Flow_SF3_40" sourceRef="Inform" targetRef="SFProtocol" />
+    <bpmn:sequenceFlow id="Flow_SF3_41" sourceRef="SFProtocol" targetRef="SFResponse" />
+    <bpmn:sequenceFlow id="Flow_SF3_42" sourceRef="SFResponse" targetRef="SFPost" />
+    <bpmn:sequenceFlow id="Flow_SF3_43" sourceRef="SFPost" targetRef="SFEnd" />
+    <bpmn:sequenceFlow id="Flow_SF3_44" sourceRef="Without" targetRef="Fallback" />
+    <bpmn:sequenceFlow id="Flow_SF3_45" sourceRef="Expire" targetRef="Fallback" />
+    <bpmn:sequenceFlow id="Flow_SF3_46" sourceRef="Report" targetRef="Fallback" />
+    <bpmn:sequenceFlow id="Flow_SF3_47" sourceRef="Fallback" targetRef="Options" />
+    <bpmn:sequenceFlow id="Flow_SF3_48" sourceRef="Options" targetRef="Choice" />
+    <bpmn:sequenceFlow id="Flow_SF3_49" sourceRef="Choice" targetRef="TakeOff" name="Снятие" />
+    <bpmn:sequenceFlow id="Flow_SF3_50" sourceRef="TakeOff" targetRef="Withdraw" />
+    <bpmn:sequenceFlow id="Flow_SF3_51" sourceRef="Withdraw" targetRef="Stopped" name="Да" />
+    <bpmn:sequenceFlow id="Flow_SF3_52" sourceRef="Choice" targetRef="Old" name="Прежний текст" />
+    <bpmn:sequenceFlow id="Flow_SF3_53" sourceRef="Withdraw" targetRef="Old" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_SF3_54" sourceRef="Old" targetRef="Prior" />
+    <bpmn:sequenceFlow id="Flow_SF3_55" sourceRef="Consensus" targetRef="Draft" name="Да" />
+    <bpmn:sequenceFlow id="Flow_SF3_56" sourceRef="Draft" targetRef="SendReview" />
+    <bpmn:sequenceFlow id="Flow_SF3_57" sourceRef="SendReview" targetRef="Review" />
+    <bpmn:sequenceFlow id="Flow_SF3_58" sourceRef="Review" targetRef="Sign" />
+    <bpmn:sequenceFlow id="Flow_SF3_59" sourceRef="Sign" targetRef="SubmitGD" />
+    <bpmn:sequenceFlow id="Flow_SF3_60" sourceRef="SubmitGD" targetRef="NewVote" />
+    <bpmn:sequenceFlow id="Flow_SF3_61" sourceRef="NewVote" targetRef="Majority" />
+    <bpmn:sequenceFlow id="Flow_SF3_62" sourceRef="Majority" targetRef="NewAct" name="Да" />
+    <bpmn:sequenceFlow id="Flow_SF3_63" sourceRef="NewAct" targetRef="Back" />
+    <bpmn:sequenceFlow id="Flow_SF3_64" sourceRef="Back" targetRef="Repeat" />
+    <bpmn:sequenceFlow id="Flow_SF3_65" sourceRef="Majority" targetRef="Prior" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_SF3_66" sourceRef="Prior" targetRef="Put" />
+    <bpmn:sequenceFlow id="Flow_SF3_67" sourceRef="Put" targetRef="Vote" />
+    <bpmn:sequenceFlow id="Flow_SF3_68" sourceRef="Vote" targetRef="Override" />
+    <bpmn:sequenceFlow id="Flow_SF3_69" sourceRef="Override" targetRef="Refuse" name="Нет" />
+    <bpmn:sequenceFlow id="Flow_SF3_70" sourceRef="Refuse" targetRef="Final" />
+    <bpmn:sequenceFlow id="Flow_SF3_71" sourceRef="Override" targetRef="Adopt" name="Да" />
+    <bpmn:sequenceFlow id="Flow_SF3_72" sourceRef="Adopt" targetRef="SendGD" />
+    <bpmn:sequenceFlow id="Flow_SF3_73" sourceRef="SendGD" targetRef="OverrideEnd" />
+    <bpmn:dataObject id="DO_Approval" name="Постановление об одобрении" />
+    <bpmn:dataObjectReference id="DOR_Approval" name="Постановление об одобрении" dataObjectRef="DO_Approval" />
+    <bpmn:dataObject id="DO_Draft" name="Редакция, протокол и таблица" />
+    <bpmn:dataObjectReference id="DOR_Draft" name="Редакция, протокол и таблица" dataObjectRef="DO_Draft" />
+    <bpmn:dataObject id="DO_Refuse" name="Постановление Госдумы" />
+    <bpmn:dataObjectReference id="DOR_Refuse" name="Постановление Госдумы" dataObjectRef="DO_Refuse" />
+    <bpmn:dataObject id="DO_Vote" name="Протокол голосования" />
+    <bpmn:dataObjectReference id="DOR_Vote" name="Протокол голосования" dataObjectRef="DO_Vote" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_SF3_">
+    <bpmndi:BPMNPlane id="Plane_SF3_" bpmnElement="Collaboration_SF3_">
+      <bpmndi:BPMNShape id="Participant_SF3__di" bpmnElement="Participant_SF3_" isHorizontal="true">
+        <dc:Bounds x="115" y="80" width="6735" height="3430" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_0_di" bpmnElement="Lane_SF3_0" isHorizontal="true">
+        <dc:Bounds x="145" y="80" width="6705" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_1_di" bpmnElement="Lane_SF3_1" isHorizontal="true">
+        <dc:Bounds x="145" y="230" width="6705" height="220" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_2_di" bpmnElement="Lane_SF3_2" isHorizontal="true">
+        <dc:Bounds x="145" y="450" width="6705" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_3_di" bpmnElement="Lane_SF3_3" isHorizontal="true">
+        <dc:Bounds x="145" y="810" width="6705" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_4_di" bpmnElement="Lane_SF3_4" isHorizontal="true">
+        <dc:Bounds x="145" y="945" width="6705" height="335" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_5_di" bpmnElement="Lane_SF3_5" isHorizontal="true">
+        <dc:Bounds x="145" y="1280" width="6705" height="460" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_6_di" bpmnElement="Lane_SF3_6" isHorizontal="true">
+        <dc:Bounds x="145" y="1740" width="6705" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_7_di" bpmnElement="Lane_SF3_7" isHorizontal="true">
+        <dc:Bounds x="145" y="1910" width="6705" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_8_di" bpmnElement="Lane_SF3_8" isHorizontal="true">
+        <dc:Bounds x="145" y="2260" width="6705" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_9_di" bpmnElement="Lane_SF3_9" isHorizontal="true">
+        <dc:Bounds x="145" y="2420" width="6705" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_10_di" bpmnElement="Lane_SF3_10" isHorizontal="true">
+        <dc:Bounds x="145" y="2580" width="6705" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_11_di" bpmnElement="Lane_SF3_11" isHorizontal="true">
+        <dc:Bounds x="145" y="2760" width="6705" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_12_di" bpmnElement="Lane_SF3_12" isHorizontal="true">
+        <dc:Bounds x="145" y="2960" width="6705" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_13_di" bpmnElement="Lane_SF3_13" isHorizontal="true">
+        <dc:Bounds x="145" y="3160" width="6705" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_SF3_14_di" bpmnElement="Lane_SF3_14" isHorizontal="true">
+        <dc:Bounds x="145" y="3320" width="6705" height="190" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="222" y="542" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="195" y="583" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Outcome_di" bpmnElement="Outcome" isMarkerVisible="true">
+        <dc:Bounds x="400" y="535" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="305" y="491" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NoVote_di" bpmnElement="NoVote">
+        <dc:Bounds x="325" y="286" width="200" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Approval_di" bpmnElement="Approval">
+        <dc:Bounds x="605" y="530" width="190" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendLaw_di" bpmnElement="SendLaw">
+        <dc:Bounds x="596" y="284" width="208" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ToPresident_di" bpmnElement="ToPresident" isMarkerVisible="true">
+        <dc:Bounds x="675" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Receive_di" bpmnElement="Receive">
+        <dc:Bounds x="834" y="120" width="192" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Delivered_di" bpmnElement="Delivered">
+        <dc:Bounds x="1092" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1065" y="173" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Rejection_di" bpmnElement="Rejection">
+        <dc:Bounds x="863" y="684" width="204" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Return_di" bpmnElement="Return">
+        <dc:Bounds x="859" y="287" width="212" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Referral_di" bpmnElement="Referral">
+        <dc:Bounds x="1114" y="842" width="192" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Study_di" bpmnElement="Study">
+        <dc:Bounds x="1355" y="1030" width="190" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ask_di" bpmnElement="Ask">
+        <dc:Bounds x="1579" y="1023" width="202" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Consent_di" bpmnElement="Consent" isMarkerVisible="true">
+        <dc:Bounds x="1835" y="1035" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1715" y="1116" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Propose_di" bpmnElement="Propose">
+        <dc:Bounds x="1755" y="1174" width="210" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ElectGD_di" bpmnElement="ElectGD">
+        <dc:Bounds x="1757" y="1342" width="206" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Create_di" bpmnElement="Create" isMarkerVisible="true">
+        <dc:Bounds x="2025" y="1355" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1995" y="1426" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Without_di" bpmnElement="Without" isMarkerVisible="true">
+        <dc:Bounds x="2025" y="970" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ElectSF_di" bpmnElement="ElectSF">
+        <dc:Bounds x="2179" y="524" width="222" height="92" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Notify_di" bpmnElement="Notify">
+        <dc:Bounds x="2459" y="533" width="202" height="74" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Form_di" bpmnElement="Form">
+        <dc:Bounds x="2459" y="1971" width="202" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Guests_di" bpmnElement="Guests" isMarkerVisible="true">
+        <dc:Bounds x="2715" y="1985" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2705" y="1921" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Advisory_di" bpmnElement="Advisory">
+        <dc:Bounds x="2812" y="3022" width="196" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Join_di" bpmnElement="Join" isMarkerVisible="true">
+        <dc:Bounds x="3045" y="1985" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Term_di" bpmnElement="Term" isMarkerVisible="true">
+        <dc:Bounds x="3215" y="1985" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3165" y="1924" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Extend_di" bpmnElement="Extend">
+        <dc:Bounds x="3136" y="2821" width="208" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Extended_di" bpmnElement="Extended" isMarkerVisible="true">
+        <dc:Bounds x="3425" y="1605" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3495" y="1570" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Expire_di" bpmnElement="Expire">
+        <dc:Bounds x="3344" y="1152" width="212" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SplitVotes_di" bpmnElement="SplitVotes">
+        <dc:Bounds x="3625" y="2315" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="VoteGD_di" bpmnElement="VoteGD">
+        <dc:Bounds x="3734" y="2302" width="192" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="VoteSF_di" bpmnElement="VoteSF">
+        <dc:Bounds x="3734" y="2461" width="192" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="JoinVotes_di" bpmnElement="JoinVotes">
+        <dc:Bounds x="3985" y="2315" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Consensus_di" bpmnElement="Consensus" isMarkerVisible="true">
+        <dc:Bounds x="4155" y="2315" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4305" y="2308" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Break_di" bpmnElement="Break">
+        <dc:Bounds x="4074" y="1971" width="212" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Inform_di" bpmnElement="Inform">
+        <dc:Bounds x="4155" y="1913" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SFProtocol_di" bpmnElement="SFProtocol">
+        <dc:Bounds x="3863" y="537" width="194" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SFResponse_di" bpmnElement="SFResponse">
+        <dc:Bounds x="4114" y="531" width="212" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SFPost_di" bpmnElement="SFPost">
+        <dc:Bounds x="4385" y="540" width="190" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SFEnd_di" bpmnElement="SFEnd">
+        <dc:Bounds x="4652" y="552" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4625" y="593" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Report_di" bpmnElement="Report">
+        <dc:Bounds x="4082" y="1160" width="196" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fallback_di" bpmnElement="Fallback" isMarkerVisible="true">
+        <dc:Bounds x="4465" y="1165" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Options_di" bpmnElement="Options">
+        <dc:Bounds x="4578" y="1151" width="204" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Choice_di" bpmnElement="Choice" isMarkerVisible="true">
+        <dc:Bounds x="4835" y="1165" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4815" y="1098" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TakeOff_di" bpmnElement="TakeOff">
+        <dc:Bounds x="4961" y="1357" width="198" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Withdraw_di" bpmnElement="Withdraw" isMarkerVisible="true">
+        <dc:Bounds x="5225" y="1365" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5285" y="1436" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stopped_di" bpmnElement="Stopped">
+        <dc:Bounds x="5422" y="1372" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5395" y="1413" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Old_di" bpmnElement="Old" isMarkerVisible="true">
+        <dc:Bounds x="5605" y="1165" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Draft_di" bpmnElement="Draft">
+        <dc:Bounds x="4267" y="2072" width="206" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendReview_di" bpmnElement="SendReview">
+        <dc:Bounds x="4458" y="2822" width="204" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Review_di" bpmnElement="Review">
+        <dc:Bounds x="4705" y="3210" width="190" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sign_di" bpmnElement="Sign">
+        <dc:Bounds x="4864" y="2631" width="212" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubmitGD_di" bpmnElement="SubmitGD">
+        <dc:Bounds x="5127" y="2822" width="206" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NewVote_di" bpmnElement="NewVote">
+        <dc:Bounds x="5275" y="1600" width="190" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Majority_di" bpmnElement="Majority" isMarkerVisible="true">
+        <dc:Bounds x="5525" y="1605" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5585" y="1547" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NewAct_di" bpmnElement="NewAct">
+        <dc:Bounds x="5672" y="1597" width="196" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Back_di" bpmnElement="Back">
+        <dc:Bounds x="5666" y="2071" width="208" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Repeat_di" bpmnElement="Repeat">
+        <dc:Bounds x="5942" y="2092" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5915" y="2133" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Prior_di" bpmnElement="Prior" isMarkerVisible="true">
+        <dc:Bounds x="5945" y="1485" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Put_di" bpmnElement="Put">
+        <dc:Bounds x="5872" y="1788" width="196" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Vote_di" bpmnElement="Vote">
+        <dc:Bounds x="6109" y="1347" width="182" height="66" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Override_di" bpmnElement="Override" isMarkerVisible="true">
+        <dc:Bounds x="6355" y="1355" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6335" y="1301" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Refuse_di" bpmnElement="Refuse">
+        <dc:Bounds x="6475" y="1350" width="190" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Final_di" bpmnElement="Final">
+        <dc:Bounds x="6732" y="1362" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6705" y="1403" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Adopt_di" bpmnElement="Adopt">
+        <dc:Bounds x="6280" y="1584" width="200" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendGD_di" bpmnElement="SendGD">
+        <dc:Bounds x="6273" y="3371" width="214" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="OverrideEnd_di" bpmnElement="OverrideEnd">
+        <dc:Bounds x="6632" y="3392" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6605" y="3433" width="90" height="48" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_SF3_0_di" bpmnElement="Flow_SF3_0">
+        <di:waypoint x="258" y="560" />
+        <di:waypoint x="400" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_1_di" bpmnElement="Flow_SF3_1">
+        <di:waypoint x="425" y="535" />
+        <di:waypoint x="425" y="364" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="314" y="404" width="90" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_2_di" bpmnElement="Flow_SF3_2">
+        <di:waypoint x="450" y="560" />
+        <di:waypoint x="605" y="560" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="477" y="534" width="90" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_3_di" bpmnElement="Flow_SF3_3">
+        <di:waypoint x="700" y="530" />
+        <di:waypoint x="700" y="366" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_4_di" bpmnElement="Flow_SF3_4">
+        <di:waypoint x="425" y="286" />
+        <di:waypoint x="425" y="150" />
+        <di:waypoint x="675" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_5_di" bpmnElement="Flow_SF3_5">
+        <di:waypoint x="700" y="284" />
+        <di:waypoint x="700" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_6_di" bpmnElement="Flow_SF3_6">
+        <di:waypoint x="725" y="150" />
+        <di:waypoint x="834" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_7_di" bpmnElement="Flow_SF3_7">
+        <di:waypoint x="1026" y="150" />
+        <di:waypoint x="1092" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_8_di" bpmnElement="Flow_SF3_8">
+        <di:waypoint x="425" y="585" />
+        <di:waypoint x="425" y="720" />
+        <di:waypoint x="863" y="720" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="485" y="696" width="90" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_9_di" bpmnElement="Flow_SF3_9">
+        <di:waypoint x="965" y="684" />
+        <di:waypoint x="965" y="363" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_10_di" bpmnElement="Flow_SF3_10">
+        <di:waypoint x="1071" y="325" />
+        <di:waypoint x="1095" y="325" />
+        <di:waypoint x="1095" y="875" />
+        <di:waypoint x="1114" y="875" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_11_di" bpmnElement="Flow_SF3_11">
+        <di:waypoint x="1306" y="875" />
+        <di:waypoint x="1330" y="875" />
+        <di:waypoint x="1330" y="1060" />
+        <di:waypoint x="1355" y="1060" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_12_di" bpmnElement="Flow_SF3_12">
+        <di:waypoint x="1545" y="1060" />
+        <di:waypoint x="1579" y="1060" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_13_di" bpmnElement="Flow_SF3_13">
+        <di:waypoint x="1781" y="1060" />
+        <di:waypoint x="1835" y="1060" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_14_di" bpmnElement="Flow_SF3_14">
+        <di:waypoint x="1860" y="1085" />
+        <di:waypoint x="1860" y="1174" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1871" y="1104" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_15_di" bpmnElement="Flow_SF3_15">
+        <di:waypoint x="1860" y="1035" />
+        <di:waypoint x="1860" y="995" />
+        <di:waypoint x="2025" y="995" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1927" y="972" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_16_di" bpmnElement="Flow_SF3_16">
+        <di:waypoint x="1860" y="1246" />
+        <di:waypoint x="1860" y="1342" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_17_di" bpmnElement="Flow_SF3_17">
+        <di:waypoint x="1963" y="1380" />
+        <di:waypoint x="2025" y="1380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_18_di" bpmnElement="Flow_SF3_18">
+        <di:waypoint x="2050" y="1355" />
+        <di:waypoint x="2050" y="1020" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2062" y="1092" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_19_di" bpmnElement="Flow_SF3_19">
+        <di:waypoint x="2075" y="1380" />
+        <di:waypoint x="2160" y="1380" />
+        <di:waypoint x="2160" y="570" />
+        <di:waypoint x="2179" y="570" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2093" y="1356" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_20_di" bpmnElement="Flow_SF3_20">
+        <di:waypoint x="2401" y="570" />
+        <di:waypoint x="2459" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_21_di" bpmnElement="Flow_SF3_21">
+        <di:waypoint x="2560" y="607" />
+        <di:waypoint x="2560" y="1971" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_22_di" bpmnElement="Flow_SF3_22">
+        <di:waypoint x="2661" y="2010" />
+        <di:waypoint x="2715" y="2010" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_23_di" bpmnElement="Flow_SF3_23">
+        <di:waypoint x="2740" y="2035" />
+        <di:waypoint x="2740" y="3060" />
+        <di:waypoint x="2812" y="3060" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2753" y="2187" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_24_di" bpmnElement="Flow_SF3_24">
+        <di:waypoint x="2765" y="2010" />
+        <di:waypoint x="3045" y="2010" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2887" y="1986" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_25_di" bpmnElement="Flow_SF3_25">
+        <di:waypoint x="3008" y="3060" />
+        <di:waypoint x="3070" y="3060" />
+        <di:waypoint x="3070" y="2035" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_26_di" bpmnElement="Flow_SF3_26">
+        <di:waypoint x="3095" y="2010" />
+        <di:waypoint x="3215" y="2010" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_27_di" bpmnElement="Flow_SF3_27">
+        <di:waypoint x="3240" y="2035" />
+        <di:waypoint x="3240" y="2821" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3253" y="2212" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_28_di" bpmnElement="Flow_SF3_28">
+        <di:waypoint x="3344" y="2860" />
+        <di:waypoint x="3450" y="2860" />
+        <di:waypoint x="3450" y="1655" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_29_di" bpmnElement="Flow_SF3_29">
+        <di:waypoint x="3450" y="1605" />
+        <di:waypoint x="3450" y="1228" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3464" y="1432" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_30_di" bpmnElement="Flow_SF3_30">
+        <di:waypoint x="3425" y="1630" />
+        <di:waypoint x="3070" y="1630" />
+        <di:waypoint x="3070" y="1985" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3247" y="1606" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_31_di" bpmnElement="Flow_SF3_31">
+        <di:waypoint x="3265" y="2010" />
+        <di:waypoint x="3650" y="2010" />
+        <di:waypoint x="3650" y="2315" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3507" y="1986" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_32_di" bpmnElement="Flow_SF3_32">
+        <di:waypoint x="3675" y="2340" />
+        <di:waypoint x="3734" y="2340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_33_di" bpmnElement="Flow_SF3_33">
+        <di:waypoint x="3650" y="2365" />
+        <di:waypoint x="3650" y="2500" />
+        <di:waypoint x="3734" y="2500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_34_di" bpmnElement="Flow_SF3_34">
+        <di:waypoint x="3926" y="2340" />
+        <di:waypoint x="3985" y="2340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_35_di" bpmnElement="Flow_SF3_35">
+        <di:waypoint x="3926" y="2500" />
+        <di:waypoint x="4010" y="2500" />
+        <di:waypoint x="4010" y="2365" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_36_di" bpmnElement="Flow_SF3_36">
+        <di:waypoint x="4035" y="2340" />
+        <di:waypoint x="4155" y="2340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_37_di" bpmnElement="Flow_SF3_37">
+        <di:waypoint x="4180" y="2315" />
+        <di:waypoint x="4180" y="2049" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4192" y="2182" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_38_di" bpmnElement="Flow_SF3_38">
+        <di:waypoint x="4180" y="1971" />
+        <di:waypoint x="4180" y="1963" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_39_di" bpmnElement="Flow_SF3_39">
+        <di:waypoint x="4180" y="1913" />
+        <di:waypoint x="4180" y="1220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_40_di" bpmnElement="Flow_SF3_40">
+        <di:waypoint x="4155" y="1938" />
+        <di:waypoint x="3960" y="1938" />
+        <di:waypoint x="3960" y="603" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_41_di" bpmnElement="Flow_SF3_41">
+        <di:waypoint x="4057" y="570" />
+        <di:waypoint x="4114" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_42_di" bpmnElement="Flow_SF3_42">
+        <di:waypoint x="4326" y="570" />
+        <di:waypoint x="4385" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_43_di" bpmnElement="Flow_SF3_43">
+        <di:waypoint x="4575" y="570" />
+        <di:waypoint x="4652" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_44_di" bpmnElement="Flow_SF3_44">
+        <di:waypoint x="2075" y="995" />
+        <di:waypoint x="4490" y="995" />
+        <di:waypoint x="4490" y="1165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_45_di" bpmnElement="Flow_SF3_45">
+        <di:waypoint x="3556" y="1190" />
+        <di:waypoint x="3650" y="1190" />
+        <di:waypoint x="3650" y="1255" />
+        <di:waypoint x="4490" y="1255" />
+        <di:waypoint x="4490" y="1215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_46_di" bpmnElement="Flow_SF3_46">
+        <di:waypoint x="4278" y="1190" />
+        <di:waypoint x="4465" y="1190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_47_di" bpmnElement="Flow_SF3_47">
+        <di:waypoint x="4515" y="1190" />
+        <di:waypoint x="4578" y="1190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_48_di" bpmnElement="Flow_SF3_48">
+        <di:waypoint x="4782" y="1190" />
+        <di:waypoint x="4835" y="1190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_49_di" bpmnElement="Flow_SF3_49">
+        <di:waypoint x="4860" y="1215" />
+        <di:waypoint x="4860" y="1390" />
+        <di:waypoint x="4961" y="1390" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4883" y="1311" width="90" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_50_di" bpmnElement="Flow_SF3_50">
+        <di:waypoint x="5159" y="1390" />
+        <di:waypoint x="5225" y="1390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_51_di" bpmnElement="Flow_SF3_51">
+        <di:waypoint x="5275" y="1390" />
+        <di:waypoint x="5422" y="1390" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5337" y="1366" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_52_di" bpmnElement="Flow_SF3_52">
+        <di:waypoint x="4885" y="1190" />
+        <di:waypoint x="5605" y="1190" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5175" y="1166" width="90" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_53_di" bpmnElement="Flow_SF3_53">
+        <di:waypoint x="5250" y="1365" />
+        <di:waypoint x="5250" y="1270" />
+        <di:waypoint x="5630" y="1270" />
+        <di:waypoint x="5630" y="1215" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5260" y="1312" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_54_di" bpmnElement="Flow_SF3_54">
+        <di:waypoint x="5655" y="1190" />
+        <di:waypoint x="5970" y="1190" />
+        <di:waypoint x="5970" y="1485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_55_di" bpmnElement="Flow_SF3_55">
+        <di:waypoint x="4205" y="2340" />
+        <di:waypoint x="4250" y="2340" />
+        <di:waypoint x="4250" y="2110" />
+        <di:waypoint x="4267" y="2110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4217" y="2374" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_56_di" bpmnElement="Flow_SF3_56">
+        <di:waypoint x="4473" y="2110" />
+        <di:waypoint x="4560" y="2110" />
+        <di:waypoint x="4560" y="2822" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_57_di" bpmnElement="Flow_SF3_57">
+        <di:waypoint x="4662" y="2860" />
+        <di:waypoint x="4800" y="2860" />
+        <di:waypoint x="4800" y="3210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_58_di" bpmnElement="Flow_SF3_58">
+        <di:waypoint x="4895" y="3240" />
+        <di:waypoint x="4970" y="3240" />
+        <di:waypoint x="4970" y="2709" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_59_di" bpmnElement="Flow_SF3_59">
+        <di:waypoint x="5076" y="2670" />
+        <di:waypoint x="5101" y="2670" />
+        <di:waypoint x="5101" y="2860" />
+        <di:waypoint x="5127" y="2860" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_60_di" bpmnElement="Flow_SF3_60">
+        <di:waypoint x="5333" y="2860" />
+        <di:waypoint x="5370" y="2860" />
+        <di:waypoint x="5370" y="1660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_61_di" bpmnElement="Flow_SF3_61">
+        <di:waypoint x="5465" y="1630" />
+        <di:waypoint x="5525" y="1630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_62_di" bpmnElement="Flow_SF3_62">
+        <di:waypoint x="5575" y="1630" />
+        <di:waypoint x="5672" y="1630" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5615" y="1606" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_63_di" bpmnElement="Flow_SF3_63">
+        <di:waypoint x="5770" y="1663" />
+        <di:waypoint x="5770" y="2071" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_64_di" bpmnElement="Flow_SF3_64">
+        <di:waypoint x="5874" y="2110" />
+        <di:waypoint x="5942" y="2110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_65_di" bpmnElement="Flow_SF3_65">
+        <di:waypoint x="5550" y="1605" />
+        <di:waypoint x="5550" y="1510" />
+        <di:waypoint x="5945" y="1510" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5747" y="1486" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_66_di" bpmnElement="Flow_SF3_66">
+        <di:waypoint x="5970" y="1535" />
+        <di:waypoint x="5970" y="1788" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_67_di" bpmnElement="Flow_SF3_67">
+        <di:waypoint x="6068" y="1820" />
+        <di:waypoint x="6080" y="1820" />
+        <di:waypoint x="6080" y="1380" />
+        <di:waypoint x="6109" y="1380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_68_di" bpmnElement="Flow_SF3_68">
+        <di:waypoint x="6291" y="1380" />
+        <di:waypoint x="6355" y="1380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_69_di" bpmnElement="Flow_SF3_69">
+        <di:waypoint x="6405" y="1380" />
+        <di:waypoint x="6475" y="1380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6447" y="1356" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_70_di" bpmnElement="Flow_SF3_70">
+        <di:waypoint x="6665" y="1380" />
+        <di:waypoint x="6732" y="1380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_71_di" bpmnElement="Flow_SF3_71">
+        <di:waypoint x="6380" y="1405" />
+        <di:waypoint x="6380" y="1584" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6389" y="1482" width="26" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_72_di" bpmnElement="Flow_SF3_72">
+        <di:waypoint x="6380" y="1656" />
+        <di:waypoint x="6380" y="3371" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_SF3_73_di" bpmnElement="Flow_SF3_73">
+        <di:waypoint x="6487" y="3410" />
+        <di:waypoint x="6632" y="3410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DOR_Approval_di" bpmnElement="DOR_Approval">
+        <dc:Bounds x="682" y="614" width="36" height="45" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="655" y="661" width="90" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Output_Approval_di" bpmnElement="Output_Approval">
+        <di:waypoint x="700" y="590" />
+        <di:waypoint x="700" y="614" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DOR_Draft_di" bpmnElement="DOR_Draft">
+        <dc:Bounds x="4352" y="2172" width="36" height="45" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4325" y="2219" width="90" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Output_Draft_di" bpmnElement="Output_Draft">
+        <di:waypoint x="4370" y="2148" />
+        <di:waypoint x="4370" y="2172" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DOR_Refuse_di" bpmnElement="DOR_Refuse">
+        <dc:Bounds x="6552" y="1434" width="36" height="45" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6525" y="1481" width="90" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Output_Refuse_di" bpmnElement="Output_Refuse">
+        <di:waypoint x="6570" y="1410" />
+        <di:waypoint x="6570" y="1434" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DOR_Vote_di" bpmnElement="DOR_Vote">
+        <dc:Bounds x="6182" y="1437" width="36" height="45" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6155" y="1484" width="90" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Output_Vote_di" bpmnElement="Output_Vote">
+        <di:waypoint x="6200" y="1413" />
+        <di:waypoint x="6200" y="1437" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

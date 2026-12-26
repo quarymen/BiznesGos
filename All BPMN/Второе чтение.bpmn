@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_SecondReading" targetNamespace="http://example.com/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:collaboration id="Collaboration_2">
+    <bpmn:participant id="Participant_GD_2" name="Второе чтение законопроекта в Государственной Думе" processRef="Process_SecondReading" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_SecondReading" name="Второе чтение законопроекта" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_2">
+      <bpmn:lane id="Lane_Deputies_2" name="Депутаты Государственной Думы">
+        <bpmn:flowNodeRef>Task_AmendmentsReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Objections</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_VoteIndividual</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_VoteBillSecond</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_VoteTableWhole</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Committee_2" name="Ответственный комитет ГД">
+        <bpmn:flowNodeRef>Task_CommitteeReport</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Return</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Reject</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Predsed_2" name="Председатель Госдумы">
+        <bpmn:flowNodeRef>Task_Accept</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Accept</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:dataObjectReference id="DOR_Protocol" name="Протокол голосования" dataObjectRef="DO_Protocol" />
+    <bpmn:dataObject id="DO_Protocol" name="Протокол голосования" />
+    <bpmn:dataObjectReference id="DOR_Rework" name="Законопроект (ред. 3, доработанный)" dataObjectRef="DO_Rework" />
+    <bpmn:dataObject id="DO_Rework" name="Законопроект (ред. 3, доработанный)" />
+    <bpmn:task id="Task_CommitteeReport" name="Доклад ответственного комитета о работе над проектом">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:incoming>Flow_ReworkBack</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_AmendmentsReview" name="Рассмотрение таблиц поправок">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_Objections" name="Есть ли возражения по таблице?">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_NoObjections</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Objections</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_VoteIndividual" name="Рассмотрение и голосование поправок отдельно">
+      <bpmn:incoming>Flow_Objections</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_VoteBillSecond" name="Голосование за законопроект во втором чтении">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_Decision" name="Решение второго чтения">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_Accept</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Reject</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Return</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_Return" name="Доработка законопроекта ответственным комитетом (ред. 3)">
+      <bpmn:incoming>Flow_Return</bpmn:incoming>
+      <bpmn:outgoing>Flow_ReworkBack</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_1cttkao">
+        <bpmn:targetRef>DOR_Rework</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:parallelGateway id="Gateway_Merge" name="Сведение результатов по поправкам">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="Task_Accept" name="Принят во 2 чтении: оформление постановления">
+      <bpmn:incoming>Flow_Accept</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcceptEnd</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_0zj0fxt">
+        <bpmn:targetRef>DOR_Accept</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:dataObjectReference id="DOR_Accept" name="Постановление ГД о принятии во 2 чтении" dataObjectRef="DO_Accept" />
+    <bpmn:dataObject id="DO_Accept" name="Постановление ГД о принятии во 2 чтении" />
+    <bpmn:task id="Task_Reject" name="Отклонён: оформление отклонения">
+      <bpmn:incoming>Flow_Reject</bpmn:incoming>
+      <bpmn:outgoing>Flow_RejectEnd</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="DataOutputAssociation_1f8xlsb">
+        <bpmn:targetRef>DOR_Reject</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:dataObjectReference id="DOR_Reject" name="Постановление ГД об отклонении" dataObjectRef="DO_Reject" />
+    <bpmn:dataObject id="DO_Reject" name="Постановление ГД об отклонении" />
+    <bpmn:endEvent id="EndEvent_Reject" name="Отклонён: процесс завершён">
+      <bpmn:incoming>Flow_RejectEnd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="EndEvent_Accept" name="Принят во 2 чтении">
+      <bpmn:incoming>Flow_AcceptEnd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Task_VoteTableWhole" name="Голосование таблицы поправок целиком">
+      <bpmn:incoming>Flow_NoObjections</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Open" name="Открытие вопроса, объявление второго чтения">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:startEvent id="StartEvent_1" name="Начало второго чтения">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Open" targetRef="Task_CommitteeReport" />
+    <bpmn:sequenceFlow id="Flow_ReworkBack" sourceRef="Task_Return" targetRef="Task_CommitteeReport" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_CommitteeReport" targetRef="Task_AmendmentsReview" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_AmendmentsReview" targetRef="Gateway_Objections" />
+    <bpmn:sequenceFlow id="Flow_NoObjections" name="Нет возражений" sourceRef="Gateway_Objections" targetRef="Task_VoteTableWhole" />
+    <bpmn:sequenceFlow id="Flow_Objections" name="Есть возражения" sourceRef="Gateway_Objections" targetRef="Task_VoteIndividual" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_VoteIndividual" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Gateway_Merge" targetRef="Task_VoteBillSecond" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_VoteBillSecond" targetRef="Gateway_Decision" />
+    <bpmn:sequenceFlow id="Flow_Accept" name="Принять во 2 чтении" sourceRef="Gateway_Decision" targetRef="Task_Accept" />
+    <bpmn:sequenceFlow id="Flow_Reject" name="Отклонить" sourceRef="Gateway_Decision" targetRef="Task_Reject" />
+    <bpmn:sequenceFlow id="Flow_Return" name="Вернуть на доработку" sourceRef="Gateway_Decision" targetRef="Task_Return" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_VoteTableWhole" targetRef="Gateway_Merge" />
+    <bpmn:sequenceFlow id="Flow_AcceptEnd" sourceRef="Task_Accept" targetRef="EndEvent_Accept" />
+    <bpmn:sequenceFlow id="Flow_RejectEnd" sourceRef="Task_Reject" targetRef="EndEvent_Reject" />
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_1" targetRef="Task_Open" />
+    <bpmn:association id="Assoc_Protocol" associationDirection="One" sourceRef="Task_VoteBillSecond" targetRef="DOR_Protocol" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_2">
+    <bpmndi:BPMNPlane id="BPMNPlane_2" bpmnElement="Collaboration_2">
+      <bpmndi:BPMNShape id="Participant_GD_2_di" bpmnElement="Participant_GD_2" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="2200" height="760" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Deputies_2_di" bpmnElement="Lane_Deputies_2" isHorizontal="true">
+        <dc:Bounds x="190" y="580" width="2170" height="260" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Committee_2_di" bpmnElement="Lane_Committee_2" isHorizontal="true">
+        <dc:Bounds x="190" y="290" width="2170" height="290" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Predsed_2_di" bpmnElement="Lane_Predsed_2" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="2170" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_Protocol_di" bpmnElement="DOR_Protocol">
+        <dc:Bounds x="1542" y="740" width="36" height="45" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1528" y="785" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_Rework_di" bpmnElement="DOR_Rework">
+        <dc:Bounds x="2040" y="495" width="36" height="45" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2019" y="540" width="78" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CommitteeReport_di" bpmnElement="Task_CommitteeReport">
+        <dc:Bounds x="590" y="430" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AmendmentsReview_di" bpmnElement="Task_AmendmentsReview">
+        <dc:Bounds x="820" y="660" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Objections_di" bpmnElement="Gateway_Objections" isMarkerVisible="true">
+        <dc:Bounds x="1050" y="665" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1102" y="670" width="76" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_VoteIndividual_di" bpmnElement="Task_VoteIndividual">
+        <dc:Bounds x="1150" y="740" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_VoteBillSecond_di" bpmnElement="Task_VoteBillSecond">
+        <dc:Bounds x="1470" y="660" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Decision_di" bpmnElement="Gateway_Decision" isMarkerVisible="true">
+        <dc:Bounds x="1690" y="665" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1695" y="715" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Return_di" bpmnElement="Task_Return">
+        <dc:Bounds x="1810" y="490" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0wn6351_di" bpmnElement="Gateway_Merge">
+        <dc:Bounds x="1370" y="665" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1290.5" y="670" width="77" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Accept_di" bpmnElement="Task_Accept">
+        <dc:Bounds x="1810" y="110" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_Accept_di" bpmnElement="DOR_Accept">
+        <dc:Bounds x="1882" y="197" width="36" height="45" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1856" y="252" width="88" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Reject_di" bpmnElement="Task_Reject">
+        <dc:Bounds x="1810" y="310" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DOR_Reject_di" bpmnElement="DOR_Reject">
+        <dc:Bounds x="1882" y="392" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1840" y="437.5" width="120" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Reject_di" bpmnElement="EndEvent_Reject">
+        <dc:Bounds x="2030" y="322" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2022" y="358" width="53" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Accept_di" bpmnElement="EndEvent_Accept">
+        <dc:Bounds x="2040" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2027" y="158" width="62" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_VoteTableWhole_di" bpmnElement="Task_VoteTableWhole">
+        <dc:Bounds x="1150" y="600" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Open_di" bpmnElement="Task_Open">
+        <dc:Bounds x="360" y="160" width="180" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="260" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="238" y="208" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="540" y="190" />
+        <di:waypoint x="565" y="190" />
+        <di:waypoint x="565" y="460" />
+        <di:waypoint x="590" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="770" y="460" />
+        <di:waypoint x="795" y="460" />
+        <di:waypoint x="795" y="690" />
+        <di:waypoint x="820" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="1000" y="690" />
+        <di:waypoint x="1050" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_NoObjections_di" bpmnElement="Flow_NoObjections">
+        <di:waypoint x="1075" y="665" />
+        <di:waypoint x="1075" y="630" />
+        <di:waypoint x="1150" y="630" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1045" y="613" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Objections_di" bpmnElement="Flow_Objections">
+        <di:waypoint x="1075" y="715" />
+        <di:waypoint x="1075" y="770" />
+        <di:waypoint x="1150" y="770" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1045" y="773" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1330" y="620" />
+        <di:waypoint x="1395" y="620" />
+        <di:waypoint x="1395" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1330" y="770" />
+        <di:waypoint x="1395" y="770" />
+        <di:waypoint x="1395" y="715" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1420" y="690" />
+        <di:waypoint x="1470" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1650" y="690" />
+        <di:waypoint x="1690" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Accept_di" bpmnElement="Flow_Accept">
+        <di:waypoint x="1715" y="665" />
+        <di:waypoint x="1715" y="140" />
+        <di:waypoint x="1810" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1580" y="312" width="140" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Reject_di" bpmnElement="Flow_Reject">
+        <di:waypoint x="1740" y="690" />
+        <di:waypoint x="1760" y="690" />
+        <di:waypoint x="1760" y="340" />
+        <di:waypoint x="1810" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1765" y="423" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Return_di" bpmnElement="Flow_Return">
+        <di:waypoint x="1715" y="715" />
+        <di:waypoint x="1715" y="760" />
+        <di:waypoint x="1785" y="760" />
+        <di:waypoint x="1785" y="520" />
+        <di:waypoint x="1810" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1780" y="636" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_RejectEnd_di" bpmnElement="Flow_RejectEnd">
+        <di:waypoint x="1990" y="340" />
+        <di:waypoint x="2030" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ReworkBack_di" bpmnElement="Flow_ReworkBack">
+        <di:waypoint x="1900" y="550" />
+        <di:waypoint x="1900" y="820" />
+        <di:waypoint x="680" y="820" />
+        <di:waypoint x="680" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Protocol_di" bpmnElement="Assoc_Protocol">
+        <di:waypoint x="1560" y="720" />
+        <di:waypoint x="1560" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="296" y="190" />
+        <di:waypoint x="360" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AcceptEnd_di" bpmnElement="Flow_AcceptEnd">
+        <di:waypoint x="1990" y="140" />
+        <di:waypoint x="2040" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_0zj0fxt_di" bpmnElement="DataOutputAssociation_0zj0fxt">
+        <di:waypoint x="1900" y="180" />
+        <di:waypoint x="1900" y="197" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_1f8xlsb_di" bpmnElement="DataOutputAssociation_1f8xlsb">
+        <di:waypoint x="1900" y="370" />
+        <di:waypoint x="1900" y="392" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DataOutputAssociation_1cttkao_di" bpmnElement="DataOutputAssociation_1cttkao">
+        <di:waypoint x="1990" y="516" />
+        <di:waypoint x="2040" y="516" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
